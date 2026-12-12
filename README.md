@@ -125,6 +125,15 @@ SwiftBar 플러그인(`configs/swiftbar/`)을 넣으면 메뉴 막대에 세 가
 2. Orca 새 작업 → 에이전트 **OpenCode** 선택 → 끝. (OpenCode 기본 모델이 `local/qwen36`으로 설정돼 있어 모델을 고를 필요 없음. 다른 모델은 Orca의 OpenCode 기본 인자에 `-m local/gemma4` 등)
 3. 끝나면 `AI` 메뉴 → **끄기** (메모리 약 16GB 반환. 사진·영상 생성 시작 시 자동으로 꺼짐)
 
+#### 코딩 중 모델 바꾸기 — 자동 전환 모드
+
+메뉴 막대 `AI` → **⇄ 자동 전환 모드** (또는 `./scripts/llm.sh auto`)로 켜 두면, OpenCode(Orca 안 포함)에서 **`/models`** 로 `local/qwen36` · `local/gemma4` · `local/qwen36-ab` · `local/qwen4` 중 하나를 고르는 순간 서버가 그 모델로 바꿔 끼웁니다.
+
+- 메모리 24GB에 맞춰 한 번에 하나만 올립니다(이전 모델은 자동으로 내려감, 메모리 약 16GB 유지).
+- 처음 바꿀 때 5~15초 로딩이 있습니다. 메뉴 막대는 `AI ⇄qwen36`처럼 지금 올라간 모델을 보여 줍니다.
+- 속도: qwen36 약 35 tok/s (고정 모드 39 tok/s와 비슷).
+- 설정은 `scripts/router.sh`가 만듭니다(llama.cpp 라우터 모드, `--models-max 1`).
+
 Codex는 Orca 설정에서 기본 인자 `--profile local`, 환경변수 `LOCAL_LLM_KEY=local`. 자세한 내용은 [`docs/orca_local_llm_manual.html`](docs/orca_local_llm_manual.html)에 있습니다.
 
 ## 설정별 측정 (2026-12-12, 생각 모드 끔, 같은 질문, 62°C 이하에서 시작)

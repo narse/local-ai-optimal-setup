@@ -137,7 +137,8 @@ nav.top a{color:var(--sub);margin-right:12px;text-decoration:none}
 ./scripts/llm.sh qwen36          # 켜기 (5~10초)
 ./scripts/llm.sh stop            # 끄기</code></pre>
   <h3>Orca에서</h3>
-  <p>가장 쉬운 길: 메뉴 막대 <code>AI off</code> → <b>qwen36</b> 켜기 → Orca에서 에이전트로 <b>OpenCode</b>를 고르고 모델 목록에서 <code>local/qwen36</code>을 선택합니다. 매번 고르기 귀찮다면 Orca 설정에서 OpenCode 기본 인자에 <code>-m local/qwen36</code>을 넣어 둡니다. Codex를 쓰려면 기본 인자 <code>--profile local</code>, 환경변수 <code>LOCAL_LLM_KEY=local</code>을 넣습니다. 자세한 화면별 안내는 <code>docs/orca_local_llm_manual.html</code>에 있습니다.</p>
+  <p>코딩 중 모델을 바꾸고 싶으면 메뉴 막대에서 <b>⇄ 자동 전환 모드</b>로 켜 두고, OpenCode에서 <code>/models</code>로 고르면 서버가 그 모델로 바꿔 끼웁니다(한 번에 하나만, 5~15초).</p>
+<p>가장 쉬운 길: 메뉴 막대 <code>AI off</code> → <b>qwen36</b> 켜기 → Orca에서 에이전트로 <b>OpenCode</b>를 고르고 모델 목록에서 <code>local/qwen36</code>을 선택합니다. 매번 고르기 귀찮다면 Orca 설정에서 OpenCode 기본 인자에 <code>-m local/qwen36</code>을 넣어 둡니다. Codex를 쓰려면 기본 인자 <code>--profile local</code>, 환경변수 <code>LOCAL_LLM_KEY=local</code>을 넣습니다. 자세한 화면별 안내는 <code>docs/orca_local_llm_manual.html</code>에 있습니다.</p>
   <h3>잘 맞는 일 · 안 맞는 일</h3>
   <div class="grid">
     <div class="card"><h4>✅ 맡기세요</h4>함수·스크립트 작성, 버그 고치기, 코드 설명, 에러 메시지 해석, 테스트 작성, 정규식, 쉘 명령 만들기, 한 파일 안의 리팩터링</div>
