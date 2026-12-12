@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 맥 로컬 AI vs 유명 상용 AI 비교</title>
+<style>
+:root{--bg:#fbfbfd;--fg:#1d1d1f;--sub:#6e6e73;--card:#fff;--line:#e8e8ed;--code:#f2f2f7;--mine:#fff4e0;--mineb:#ff9500;--accent:#0071e3;--good:#1a7f37}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--fg:#f5f5f7;--sub:#a1a1a6;--card:#1c1c1e;--line:#2c2c2e;--code:#2c2c2e;--mine:#3a2a10;--mineb:#ff9f0a;--accent:#2997ff;--good:#30d158}}
+*{box-sizing:border-box}
+body{font:15.5px/1.7 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;background:var(--bg);color:var(--fg);max-width:1080px;margin:0 auto;padding:40px 24px 90px}
+h1{font-size:28px;margin:0 0 4px}.sub{color:var(--sub);margin-bottom:24px}
+h2{font-size:20px;margin:44px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.card{background:var(--card);border-radius:14px;padding:16px 20px;box-shadow:0 1px 3px #0000001a;margin:12px 0}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 1px 3px #0000001a;font-size:14.5px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:12.5px;color:var(--sub);background:var(--card);position:sticky;top:0}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.mine td{background:var(--mine);font-weight:600}
+tr.mine td:first-child{border-left:5px solid var(--mineb)}
+.badge{display:inline-block;background:var(--mineb);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:1px}
+.cloud{display:inline-block;color:var(--sub);font-size:11.5px;border:1px solid var(--line);border-radius:999px;padding:0 7px;margin-left:6px}
+.stars{color:#ff9500;letter-spacing:1px;white-space:nowrap}
+.dim{color:var(--sub);font-weight:400;font-size:12.5px}
+code{background:var(--code);padding:1px 6px;border-radius:5px;font:13px ui-monospace,SFMono-Regular,Menlo,monospace}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;color:var(--sub);margin:8px 0 14px}
+.legend .sw{display:inline-block;width:14px;height:14px;background:var(--mine);border-left:4px solid var(--mineb);vertical-align:-2px;margin-right:6px}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;padding:12px 0 12px 48px;position:relative;border-bottom:1px dashed var(--line)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:10px;width:32px;height:32px;border-radius:50%;background:var(--mineb);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.win{color:var(--good);font-weight:700}
+.foot{font-size:12.5px;color:var(--sub);margin-top:8px}
+</style>
+
+<h1>내 맥 로컬 AI vs 유명 상용 AI</h1>
+<div class="sub">MacBook Air M5 · 24GB · 2026-12-12 · 공개 벤치마크와 이 맥에서 직접 잰 값으로 비교</div>
+<div class="legend"><span><span class="sw"></span>지금 쓰고 있는 로컬 AI (<span class="badge">내 맥</span>)</span><span><span class="cloud">클라우드</span> 상용 서비스</span></div>
+
+<h2>1. 한눈에 — 영역별 유용도</h2>
+<div class="card">
+<table>
+<tr><th>AI</th><th>코딩</th><th>글쓰기·요약·번역</th><th>이미지</th><th>영상</th><th>비용</th><th>개인정보·검열</th></tr>
+<tr class="mine"><td>로컬 스택 전체<span class="badge">내 맥</span><div class="dim">qwen36 · gemma4 · Z-Image · LTX-2.3</div></td>
+  <td><span class="stars">★★★☆☆</span><div class="dim">한 파일 단위 작업 실용적</div></td>
+  <td><span class="stars">★★★☆☆</span><div class="dim">요약·번역 충분, 사실 확인 필요</div></td>
+  <td><span class="stars">★★★★☆</span><div class="dim">실사·피부 질감 우수, 무제한</div></td>
+  <td><span class="stars">★★☆☆☆</span><div class="dim">4초 클립 6~10분, 립싱크 가능</div></td>
+  <td class="win">0원</td><td class="win">밖으로 안 나감 · 검열 없음</td></tr>
+<tr><td>Claude<span class="cloud">클라우드</span></td><td><span class="stars">★★★★★</span></td><td><span class="stars">★★★★★</span></td><td><span class="dim">생성 안 함</span></td><td><span class="dim">생성 안 함</span></td><td>구독·API</td><td>서버 전송 · 정책 적용</td></tr>
+<tr><td>ChatGPT (GPT)<span class="cloud">클라우드</span></td><td><span class="stars">★★★★★</span></td><td><span class="stars">★★★★★</span></td><td><span class="stars">★★★★☆</span></td><td><span class="stars">★★★★☆</span></td><td>구독·API</td><td>서버 전송 · 정책 적용</td></tr>
+<tr><td>Gemini<span class="cloud">클라우드</span></td><td><span class="stars">★★★★☆</span></td><td><span class="stars">★★★★★</span></td><td><span class="stars">★★★★☆</span></td><td><span class="stars">★★★★★</span></td><td>구독·API</td><td>서버 전송 · 정책 적용</td></tr>
+<tr><td>Midjourney<span class="cloud">클라우드</span></td><td>–</td><td>–</td><td><span class="stars">★★★★★</span></td><td><span class="stars">★★★☆☆</span></td><td>구독</td><td>서버 전송 · 정책 적용</td></tr>
+</table>
+<p class="foot">별점은 이 맥에서의 실사용 경험과 아래 공개 점수를 바탕으로 한 <b>판단</b>입니다. 측정값이 아닙니다. 상용 서비스 별점은 2026년 기준 일반적인 평가이며, 서비스마다 기능과 요금이 자주 바뀝니다.</p>
+</div>
+
+<h2>2. 코딩·지식 공개 벤치마크</h2>
+<div class="card">
+<table>
+<tr><th>모델</th><th>SWE-bench Verified<div class="dim">실제 깃허브 버그 수정</div></th><th>SWE-bench Pro</th><th>Terminal-Bench 2.0<div class="dim">터미널 에이전트</div></th><th>MCP-Atlas<div class="dim">도구 사용</div></th><th>GPQA<div class="dim">대학원 과학</div></th><th>HLE<div class="dim">초고난도</div></th></tr>
+<tr class="mine"><td>Qwen3.6-35B-A3B <code>qwen36</code><span class="badge">내 맥</span></td><td class="n">73.4</td><td class="n">49.5</td><td class="n">51.5</td><td class="n">62.8</td><td class="n">86.0</td><td class="n">21.4</td></tr>
+<tr class="mine"><td>Gemma 4 26B-A4B <code>gemma4</code><span class="badge">내 맥</span></td><td class="n">17.4</td><td class="n">13.8</td><td class="n">34.2</td><td class="n">50.0</td><td class="n">82.3</td><td class="n">8.7</td></tr>
+<tr><td>Claude Opus 4.7<span class="cloud">클라우드</span></td><td class="n">87.6</td><td class="n">64.3</td><td class="n">69.4</td><td class="n">77.3</td><td class="n">94.2</td><td class="n">46.9</td></tr>
+<tr><td>Claude Sonnet 4.6<span class="cloud">클라우드</span></td><td class="n">79.6</td><td class="n">–</td><td class="n">59.1</td><td class="n">61.3</td><td class="n">74.1</td><td class="n">–</td></tr>
+<tr><td>GPT-5.4 (high)<span class="cloud">클라우드</span></td><td class="n">77.2<sup>1</sup></td><td class="n">57.7</td><td class="n">75.1<sup>2</sup></td><td class="n">68.1</td><td class="n">92.8</td><td class="n">39.8</td></tr>
+<tr><td>Gemini 3.1 Pro<span class="cloud">클라우드</span></td><td class="n">80.6</td><td class="n">54.2</td><td class="n">68.5</td><td class="n">69.2</td><td class="n">94.3</td><td class="n">44.4</td></tr>
+</table>
+<p class="foot">출처: Qwen3.6-35B-A3B 공식 모델 카드(로컬 두 모델 열), 이를 확장해 상용 모델 공개 수치를 더한 비교표(gist, 2026-04). 1) OpenAI 미공개, Vals.ai 독립 측정. 2) OpenAI 자체 하네스. 회사마다 측정 도구(scaffold)가 달라 <b>직접 비교에는 오차가 있습니다.</b> Gemma 4 점수는 Qwen 측이 잰 값입니다. 2026년 12월 기준으로는 더 새로운 상용 모델이 나와 있어 격차가 이보다 큽니다(예: Epoch 집계 SWE-bench Verified 1위 83.5%).</p>
+</div>
+
+<h2>3. 이 맥에서 직접 잰 실사용 수치</h2>
+<div class="card">
+<table>
+<tr><th>항목</th><th>qwen36 <span class="badge">내 맥</span></th><th>gemma4 <span class="badge">내 맥</span></th><th>qwen4 <span class="badge">내 맥</span></th><th>상용 클라우드 (참고)</th></tr>
+<tr><td>답변 쓰는 속도</td><td class="n">39.3 tok/s</td><td class="n">32.3 tok/s</td><td class="n">17.3 tok/s</td><td class="dim">보통 50~150 tok/s, 네트워크 상태에 따라 다름</td></tr>
+<tr><td>긴 코드·문서 읽기</td><td class="n">685 tok/s</td><td class="n">614 tok/s</td><td class="n">99 tok/s</td><td class="dim">수천 tok/s</td></tr>
+<tr><td>자동 채점 코딩 5문제</td><td class="n">5/5</td><td class="n">5/5</td><td class="n">5/5</td><td class="dim">–</td></tr>
+<tr><td>에이전트 도구 호출 (Orca·OpenCode)</td><td class="n">✅</td><td class="n">✅</td><td class="n">✅</td><td class="dim">✅</td></tr>
+<tr><td>대화 길이(기본)</td><td class="n">64K</td><td class="n">64K</td><td class="n">32K (최대 1M)</td><td class="dim">200K~1M</td></tr>
+<tr><td>인터넷 없이</td><td class="win">가능</td><td class="win">가능</td><td class="win">가능</td><td class="dim">불가</td></tr>
+<tr><td>최고 온도 · 전력</td><td class="n">99°C · 18.7W</td><td class="n">98°C · 17.7W</td><td class="n">84°C · 12.8W</td><td class="dim">–</td></tr>
+</table>
+</div>
+
+<h2>4. 그래서 로컬은 언제 쓰나</h2>
+<div class="card">
+<table>
+<tr><th>상황</th><th>추천</th><th>이유</th></tr>
+<tr class="mine"><td>사적인 코드·문서, 회사 자료</td><td>로컬 <code>qwen36</code><span class="badge">내 맥</span></td><td>데이터가 맥 밖으로 나가지 않음</td></tr>
+<tr class="mine"><td>반복적인 작은 코딩 작업, 스크립트, 정규식, 설명</td><td>로컬 <code>qwen36</code><span class="badge">내 맥</span></td><td>사용량 제한·요금 없음, 충분히 빠름</td></tr>
+<tr class="mine"><td>실사 인물 사진, 대량 이미지</td><td>로컬 Z-Image + PhysioShade<span class="badge">내 맥</span></td><td>무제한·무검열, 장당 약 50초</td></tr>
+<tr class="mine"><td>가상 인물이 말하는 짧은 영상</td><td>로컬 <code>talk.sh</code><span class="badge">내 맥</span></td><td>한국어 발음 규칙 적용 + 립싱크</td></tr>
+<tr class="mine"><td>비행기·인터넷 없는 곳</td><td>로컬 전체<span class="badge">내 맥</span></td><td>오프라인 동작</td></tr>
+<tr><td>여러 파일 설계 변경, 원인 모를 버그</td><td>Claude 등 클라우드</td><td>SWE-bench Pro 기준 15점 안팎 차이</td></tr>
+<tr><td>사실 정확도가 중요한 긴 글, 조사</td><td>클라우드 + 검색</td><td>로컬은 사실을 지어낼 수 있음</td></tr>
+<tr><td>긴 고화질 영상</td><td>상용 영상 AI</td><td>로컬은 4초 클립을 이어 붙이는 방식</td></tr>
+</table>
+<p class="foot">Gemma 4는 일반 코딩 테스트는 만점이었지만 SWE-bench(실제 저장소 버그 수정) 점수가 낮습니다. <b>Orca에서 에이전트로 쓸 때는 qwen36</b>을, Gemma 4는 가벼운 대화·글쓰기용으로 쓰세요.</p>
+</div>
+
+<h2>5. Orca에 로컬 AI 붙이기 — 가장 쉬운 방법</h2>
+<div class="card">
+<ol class="steps">
+  <li><b>메뉴 막대에서 켜기</b> — 메뉴 막대의 <code>AI off</code>를 클릭 → <b>켜기 / 전환 → qwen36</b>. 10초쯤 뒤 <code>AI qwen36</code>으로 바뀌면 준비 완료입니다. (터미널: <code>./scripts/llm.sh qwen36</code>)</li>
+  <li><b>Orca에서 OpenCode 고르기</b> — 새 작업에서 에이전트를 <b>OpenCode</b>로 선택합니다.</li>
+  <li><b>모델 <code>local/qwen36</code> 선택</b> — Orca가 OpenCode 모델 목록을 읽어 오므로 <code>local/…</code> 모델이 보입니다. 매번 고르기 싫으면 Orca 설정의 OpenCode 기본 인자에 <code>-m local/qwen36</code>을 넣어 둡니다.</li>
+  <li><b>일 시키기</b> — 작업 중에는 메뉴 막대가 <span style="color:#30d158;font-weight:700">AI qwen36 94%</span>처럼 초록으로 바뀌어 GPU 사용률을 보여 줍니다.</li>
+  <li><b>끝나면 끄기</b> — <code>AI</code> 메뉴 → <b>끄기</b>. 메모리 약 16GB가 돌아옵니다. 사진·영상 생성을 시작하면 자동으로 꺼집니다.</li>
+</ol>
+<p>Codex를 쓰려면 Orca 설정에서 Codex 기본 인자 <code>--profile local</code>, 환경변수 <code>LOCAL_LLM_KEY=local</code>. 화면별 자세한 안내와 문제 해결은 <code>docs/orca_local_llm_manual.html</code>에 있습니다.</p>
+</div>
+</html>

@@ -75,6 +75,7 @@ nav.top a{color:var(--sub);margin-right:12px;text-decoration:none}
     <li><a href="#c6">영상과 말하는 인물</a><span>관장님 영상 만들기</span></li>
     <li><a href="#c7">최대 활용치 — 숫자로 보는 한계</a><span>속도·길이·메모리·열</span></li>
     <li><a href="#c8">함께 쓰기와 튜닝 레시피</a><span>메모리 예산과 발열 관리</span></li>
+    <li><a href="ai_comparison.html">별책 — 유명 상용 AI와 비교</a><span>Claude·GPT·Gemini 대비</span></li>
     <li><a href="#c9">부록 — 명령어 한 장 정리 · 문제 해결</a><span></span></li>
   </ol>
 </section>
@@ -87,13 +88,14 @@ nav.top a{color:var(--sub);margin-right:12px;text-decoration:none}
   <p>대신 한계가 하나 있습니다. 24GB 메모리를 CPU와 GPU가 함께 쓰는데, 큰 AI 하나가 15~20GB를 차지합니다. 그래서 이 책의 첫 번째 원칙은 이것입니다.</p>
   <div class="box tip"><b>원칙 1. 무거운 AI는 한 번에 하나씩</b>글 AI를 켜 둔 채 사진이나 영상을 만들면 메모리가 넘쳐 디스크(스왑)를 쓰게 되고, 둘 다 몇 배로 느려집니다. 이 시스템은 사진·영상 생성을 시작할 때 글 AI를 <b>자동으로 꺼서</b> 이 문제를 막습니다.</div>
   <div class="box tip"><b>원칙 2. 팬이 없으니 열은 시간으로 관리</b>무거운 작업을 하면 칩 온도가 몇십 초 만에 90°C를 넘습니다. 맥은 스스로 속도를 낮춰 버티지만, 긴 작업은 <code>cool_run.py</code>로 80°C에서 쉬고 74°C에서 다시 달리게 하면 안정적입니다.</div>
-  <h3>메뉴 막대 두 개만 보면 됩니다</h3>
+  <h3>메뉴 막대 세 개만 보면 됩니다</h3>
   <table>
     <tr><th>표시</th><th>뜻</th><th>색</th></tr>
+    <tr><td><code>AI qwen36</code></td><td>켜진 글 AI. 클릭해서 켜기·끄기·전환</td><td>회색 대기 · 초록 작업 중(GPU %) · 주황 로딩</td></tr>
     <tr><td><code>C 72° G 80°</code></td><td>CPU·GPU 온도</td><td>회색 정상 · 주황 75°C↑ · 빨강 90°C↑</td></tr>
     <tr><td><code>M 16.7G</code></td><td>메모리 사용량 (24GB 중)</td><td>회색 정상 · 주황 85%↑ · 빨강 95%↑</td></tr>
   </table>
-  <p><code>M</code>을 누르면 지금 켜진 글 AI 이름과 메모리, 사진·영상 생성 여부가 보이고, 글 AI를 바로 끌 수도 있습니다.</p>
+  <p><code>AI</code>를 누르면 qwen36 · gemma4 · qwen36-ab · qwen4 중 하나를 바로 켜거나 바꿀 수 있고, 서버 메모리·GPU 사용률·처리 중 요청 수, 웹 채팅과 매뉴얼 링크가 보입니다. <code>M</code>을 누르면 메모리·스왑과 사진·영상 생성 여부가 보입니다.</p>
 </section>
 
 <!-- 2 -->
@@ -105,7 +107,7 @@ nav.top a{color:var(--sub);margin-right:12px;text-decoration:none}
   <table>
     <tr><th>이름</th><th>정체</th><th>크기</th><th>잘하는 일</th></tr>
     <tr><td><b>qwen36</b></td><td>Qwen3.6-35B-A3B</td><td class="n">17.7GB</td><td>코딩 1순위. 가장 빠름</td></tr>
-    <tr><td><b>gemma4</b></td><td>Gemma 4 26B-A4B</td><td class="n">13.6GB</td><td>가벼움. 다른 앱과 함께 쓸 때</td></tr>
+    <tr><td><b>gemma4</b></td><td>Gemma 4 26B-A4B</td><td class="n">13.6GB</td><td>가벼움. 대화·글쓰기 (에이전트 코딩은 약함)</td></tr>
     <tr><td><b>qwen36-ab</b></td><td>Qwen3.6 검열해제판</td><td class="n">18.7GB</td><td>일반 모델이 거절하는 요청</td></tr>
     <tr><td><b>qwen4</b></td><td>Qwen4-35B-A3B 검열해제</td><td class="n">20.5GB + SSD 11.5GB</td><td>이미지 입력(비전), 초장문 컨텍스트, 실사 프롬프트 작성</td></tr>
   </table>
@@ -135,13 +137,13 @@ nav.top a{color:var(--sub);margin-right:12px;text-decoration:none}
 ./scripts/llm.sh qwen36          # 켜기 (5~10초)
 ./scripts/llm.sh stop            # 끄기</code></pre>
   <h3>Orca에서</h3>
-  <p>에이전트로 <b>OpenCode</b>를 고르고 모델 목록에서 <code>local/qwen36</code>을 선택합니다. 매번 고르기 귀찮다면 Orca 설정에서 OpenCode 기본 인자에 <code>-m local/qwen36</code>을 넣어 둡니다. Codex를 쓰려면 기본 인자 <code>--profile local</code>, 환경변수 <code>LOCAL_LLM_KEY=local</code>을 넣습니다. 자세한 화면별 안내는 <code>docs/orca_local_llm_manual.html</code>에 있습니다.</p>
+  <p>가장 쉬운 길: 메뉴 막대 <code>AI off</code> → <b>qwen36</b> 켜기 → Orca에서 에이전트로 <b>OpenCode</b>를 고르고 모델 목록에서 <code>local/qwen36</code>을 선택합니다. 매번 고르기 귀찮다면 Orca 설정에서 OpenCode 기본 인자에 <code>-m local/qwen36</code>을 넣어 둡니다. Codex를 쓰려면 기본 인자 <code>--profile local</code>, 환경변수 <code>LOCAL_LLM_KEY=local</code>을 넣습니다. 자세한 화면별 안내는 <code>docs/orca_local_llm_manual.html</code>에 있습니다.</p>
   <h3>잘 맞는 일 · 안 맞는 일</h3>
   <div class="grid">
     <div class="card"><h4>✅ 맡기세요</h4>함수·스크립트 작성, 버그 고치기, 코드 설명, 에러 메시지 해석, 테스트 작성, 정규식, 쉘 명령 만들기, 한 파일 안의 리팩터링</div>
     <div class="card"><h4>⚠️ 클라우드가 낫습니다</h4>여러 파일에 걸친 큰 설계 변경, 원인을 모르는 까다로운 디버깅, 수십 단계를 스스로 이어 가는 긴 에이전트 작업</div>
   </div>
-  <div class="box tip"><b>최대 활용 팁</b>① 작업 하나를 작게 쪼개서 맡기면 로컬 모델의 정확도가 크게 올라갑니다. ② 어려운 문제는 <code>THINK=on ./scripts/llm.sh qwen36</code>으로 생각 모드를 켜세요. 느리지만 정확해집니다. ③ 측정 결과 코딩 5문제는 세 모델 모두 만점이었으니, 평소에는 가장 빠른 qwen36이면 충분합니다.</div>
+  <div class="box tip"><b>최대 활용 팁</b>① 작업 하나를 작게 쪼개서 맡기면 로컬 모델의 정확도가 크게 올라갑니다. ② 어려운 문제는 <code>THINK=on ./scripts/llm.sh qwen36</code>으로 생각 모드를 켜세요. 느리지만 정확해집니다. ③ 간단한 코딩 5문제는 세 모델 모두 만점이었지만, 실제 저장소 버그 수정(SWE-bench Verified)은 qwen36 73.4 대 gemma4 17.4로 차이가 큽니다. 에이전트 코딩은 qwen36을 쓰세요. 상용 AI와의 비교는 별책 <code>docs/ai_comparison.html</code>에 있습니다.</div>
 </section>
 
 <!-- 4 -->

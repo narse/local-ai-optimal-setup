@@ -6,6 +6,7 @@
 
 📖 **이북 매뉴얼**: [`docs/local_ai_ebook.html`](docs/local_ai_ebook.html) — 활용법과 최대 활용치 정리
 🔌 **Orca 연결 매뉴얼**: [`docs/orca_local_llm_manual.html`](docs/orca_local_llm_manual.html)
+⚖️ **상용 AI 비교**: [`docs/ai_comparison.html`](docs/ai_comparison.html) — Claude·GPT·Gemini 대비 점수와 영역별 유용도, Orca 쉬운 연결
 📊 **성능 측정 보고서**: [`reports/`](reports/) — 모델·설정별 속도·메모리·온도·코딩 점수
 
 ---
@@ -52,6 +53,28 @@ LORA="models/loras/physioshade_zit.safetensors:0.8" WIDTH=768 HEIGHT=1024 STEPS=
 .venv/bin/python scripts/llm_bench.py
 ```
 
+## 메뉴 막대에서 관리
+
+SwiftBar 플러그인(`configs/swiftbar/`)을 넣으면 메뉴 막대에 세 가지가 표시됩니다.
+
+| 표시 | 기능 |
+|---|---|
+| `AI qwen36` | 로컬 LLM 켜기·끄기·전환(qwen36 / gemma4 / qwen36-ab / qwen4), 작업 중 초록색 + GPU 사용률, 서버 메모리, 처리 중 요청 수 |
+| `C 72° G 80°` | CPU·GPU 온도 (75°C↑ 주황, 90°C↑ 빨강) |
+| `M 16.7G` | 메모리 사용량 (85%↑ 주황, 95%↑ 빨강), 스왑 |
+
+## 상용 AI와 비교 (요약)
+
+| 모델 | SWE-bench Verified | Terminal-Bench 2.0 | GPQA |
+|---|---:|---:|---:|
+| 🟧 **Qwen3.6-35B-A3B (내 맥, qwen36)** | **73.4** | **51.5** | **86.0** |
+| 🟧 Gemma 4 26B-A4B (내 맥, gemma4) | 17.4 | 34.2 | 82.3 |
+| Claude Opus 4.7 | 87.6 | 69.4 | 94.2 |
+| GPT-5.4 (high) | 77.2 | 75.1 | 92.8 |
+| Gemini 3.1 Pro | 80.6 | 68.5 | 94.3 |
+
+출처: Qwen3.6 공식 모델 카드와 이를 확장한 공개 비교표(2026-04). 회사마다 측정 도구가 달라 오차가 있습니다. 영역별 유용도와 상세 표는 [`docs/ai_comparison.html`](docs/ai_comparison.html)에 있습니다.
+
 ## 측정 요약 (2026-12-12, 생각 모드 끔, 같은 질문, 62°C 이하에서 시작)
 
 | 구성 | 생성 tok/s | 프롬프트 tok/s | 로딩 | 코딩 5문제 | 도구 호출 | 최고 온도 |
@@ -94,7 +117,7 @@ scripts/
 configs/
   opencode/opencode.json      → ~/.config/opencode/   (local 공급자 + 모델 5종)
   codex/local.config.toml     → ~/.codex/             (codex --profile local)
-  swiftbar/*.sh               → SwiftBar 플러그인 폴더 (메뉴 막대 온도·메모리)
+  swiftbar/*.sh               → SwiftBar 플러그인 폴더 (메뉴 막대: AI 켜기·끄기·GPU 사용률, 온도, 메모리)
 docs/   이북 · Orca 매뉴얼 · 상세 설정(setup_detail.md)
 reports/ 성능 측정 보고서 (HTML + JSON)
 ```

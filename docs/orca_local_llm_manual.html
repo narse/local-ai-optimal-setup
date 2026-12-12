@@ -29,7 +29,7 @@ nav a{color:var(--accent);text-decoration:none;margin-right:14px;font-size:14px}
 
 <h1>Orca × OpenCode × 로컬 LLM 연결 매뉴얼</h1>
 <div class="sub">MacBook Air M5 · 24GB · 프로젝트 <code>~/Documents/myApp/LocalAI_QWEB4-35B</code> · 2026-12-12 작성</div>
-<nav><a href="#overview">구성</a><a href="#start">1. 서버 켜기</a><a href="#opencode">2. OpenCode</a><a href="#codex">3. Codex</a><a href="#models">4. 모델 고르기</a><a href="#trouble">5. 문제 해결</a><a href="#files">6. 파일 위치</a></nav>
+<nav><a href="#easy">쉬운 방법</a><a href="#overview">구성</a><a href="#start">1. 서버 켜기</a><a href="#opencode">2. OpenCode</a><a href="#codex">3. Codex</a><a href="#models">4. 모델 고르기</a><a href="#trouble">5. 문제 해결</a><a href="#files">6. 파일 위치</a></nav>
 
 <h2 id="overview">구성 한눈에 보기</h2>
 <div class="card">
@@ -41,6 +41,17 @@ nav a{color:var(--accent);text-decoration:none;margin-right:14px;font-size:14px}
   </ul>
 </div>
 
+<h2 id="easy">가장 쉬운 방법 — 메뉴 막대 3클릭</h2>
+<div class="card">
+<ol>
+  <li>메뉴 막대 <code>AI off</code> 클릭 → <b>켜기 / 전환 → qwen36</b> (10초 뒤 <code>AI qwen36</code>)</li>
+  <li>Orca 새 작업 → 에이전트 <b>OpenCode</b> → 모델 <b><code>local/qwen36</code></b></li>
+  <li>끝나면 <code>AI</code> 메뉴 → <b>끄기</b></li>
+</ol>
+<div class="note">작업 중에는 메뉴 막대가 <b>AI qwen36 94%</b>처럼 초록색으로 바뀌어 GPU 사용률을 보여 줍니다. 메뉴를 열면 서버 메모리, 처리 중 요청 수, 웹 채팅 링크, 매뉴얼 링크가 있습니다.</div>
+<div class="note warn">에이전트(Orca)용으로는 <b>qwen36</b>을 쓰세요. Gemma 4는 실제 저장소 버그 수정 점수(SWE-bench)가 17.4로 낮아서, 가벼운 대화·글쓰기에 적합합니다. 자세한 비교는 <code>docs/ai_comparison.html</code>을 보세요.</div>
+</div>
+
 <h2 id="start">1. 로컬 LLM 서버 켜기 (항상 먼저)</h2>
 <div class="card">
 <p>터미널에서:</p>
@@ -49,7 +60,7 @@ nav a{color:var(--accent);text-decoration:none;margin-right:14px;font-size:14px}
 <table>
 <tr><th>명령</th><th>모델</th><th>용도</th></tr>
 <tr><td><code>./scripts/llm.sh qwen36</code></td><td>Qwen3.6-35B-A3B (17.7GB)</td><td>코딩 기본 추천</td></tr>
-<tr><td><code>./scripts/llm.sh gemma4</code></td><td>Gemma 4 26B-A4B (13.6GB)</td><td>가벼움 — 다른 앱과 함께 쓸 때</td></tr>
+<tr><td><code>./scripts/llm.sh gemma4</code></td><td>Gemma 4 26B-A4B (13.6GB)</td><td>가벼움 — 대화·글쓰기 (에이전트 코딩은 qwen36)</td></tr>
 <tr><td><code>./scripts/llm.sh qwen36-ab</code></td><td>Qwen3.6 검열해제판 (18.7GB)</td><td>일반 모델이 거절할 때</td></tr>
 <tr><td><code>./scripts/llm.sh qwen4</code></td><td>Qwen4-35B-A3B 검열해제</td><td>영상 파이프라인 기본</td></tr>
 <tr><td><code>THINK=on ./scripts/llm.sh qwen36</code></td><td colspan="2">생각(추론) 모드 켜기 — 어려운 문제에서 정확도↑, 속도↓ (기본은 꺼짐)</td></tr>
@@ -134,6 +145,7 @@ codex exec --profile local "할 일" &lt; /dev/null           # 한 번만 실�
 <tr><td><code>scripts/llm_bench.py</code></td><td>성능 측정 → <code>reports/</code> HTML 보고서</td></tr>
 <tr><td><code>~/.config/opencode/opencode.json</code></td><td>OpenCode 로컬 공급자 설정</td></tr>
 <tr><td><code>~/.codex/local.config.toml</code></td><td>Codex <code>local</code> 프로필</td></tr>
+<tr><td><code>~/SwiftBar/localai.5s.sh</code></td><td>메뉴 막대 AI 켜기·끄기·전환, GPU 사용률</td></tr>
 <tr><td><code>~/SwiftBar/ram.10s.sh</code></td><td>메뉴 막대 메모리 표시</td></tr>
 <tr><td><code>models/llm/</code></td><td>코딩 모델 파일 (qwen36, gemma4, qwen36-ab …)</td></tr>
 </table>

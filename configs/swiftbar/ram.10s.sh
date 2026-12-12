@@ -22,15 +22,7 @@ echo "스왑 ${SWAP} GB"
 case "$PRESS" in 0) P="정상";; 1) P="주의";; *) P="위험";; esac
 echo "메모리 압박: ${P}"
 echo "---"
-# 로컬 AI 상태
-LLM=$(curl -s -m 1 http://127.0.0.1:8080/v1/models 2>/dev/null | /usr/bin/python3 -c 'import json,sys;print(json.load(sys.stdin)["data"][0]["id"])' 2>/dev/null)
-if [ -n "$LLM" ]; then
-  RSS=$(ps -o rss= -p "$(pgrep -f llama-server | head -1)" 2>/dev/null | awk '{printf "%.1f", $1/1048576}')
-  echo "LLM 서버: ${LLM} (${RSS}GB)"
-  echo "LLM 서버 끄기 | bash=/usr/bin/pkill param1=-f param2=llama-server terminal=false refresh=true"
-else
-  echo "LLM 서버: 꺼짐"
-fi
+# 로컬 AI(LLM) 상태·켜기/끄기는 localai.5s.sh 메뉴에서
 pgrep -f mflux-generate >/dev/null && echo "이미지 생성 중"
 pgrep -f "ltx-2-mlx" >/dev/null && echo "영상 생성 중"
 pgrep -f cool_run.py >/dev/null && echo "온도관리 동작 중 (80°C 정지 / 74°C 재개)"
