@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orca × OpenCode × 로컬 LLM 연결 매뉴얼</title>
+<style>
+:root{--bg:#fbfbfd;--fg:#1d1d1f;--sub:#6e6e73;--card:#fff;--line:#e5e5ea;--code:#f2f2f7;--accent:#0071e3;--warn:#b25000;--ok:#1a7f37}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--fg:#f5f5f7;--sub:#a1a1a6;--card:#1c1c1e;--line:#2c2c2e;--code:#2c2c2e;--accent:#2997ff;--warn:#ff9f0a;--ok:#30d158}}
+*{box-sizing:border-box}
+body{font:15.5px/1.7 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;background:var(--bg);color:var(--fg);max-width:920px;margin:0 auto;padding:40px 24px 80px}
+h1{font-size:28px;margin:0 0 4px} .sub{color:var(--sub);margin-bottom:28px}
+h2{font-size:20px;margin:44px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-size:16px;margin:24px 0 8px}
+.card{background:var(--card);border-radius:14px;padding:18px 22px;box-shadow:0 1px 3px #0000001a;margin:12px 0}
+code{background:var(--code);padding:1px 6px;border-radius:5px;font:13.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+pre{background:var(--code);padding:14px 16px;border-radius:10px;overflow-x:auto;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 1px 3px #0000001a}
+th,td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top} th{font-size:13px;color:var(--sub)}
+ol li,ul li{margin:4px 0}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px}
+.flow span{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.flow i{color:var(--sub);font-style:normal}
+.note{border-left:4px solid var(--accent);padding:10px 16px;background:var(--card);border-radius:0 10px 10px 0;margin:12px 0}
+.warn{border-left-color:var(--warn)}
+.ok{color:var(--ok);font-weight:600}
+nav a{color:var(--accent);text-decoration:none;margin-right:14px;font-size:14px}
+</style>
+
+<h1>Orca × OpenCode × 로컬 LLM 연결 매뉴얼</h1>
+<div class="sub">MacBook Air M5 · 24GB · 프로젝트 <code>~/Documents/myApp/LocalAI_QWEB4-35B</code> · 2026-12-12 작성</div>
+<nav><a href="#overview">구성</a><a href="#start">1. 서버 켜기</a><a href="#opencode">2. OpenCode</a><a href="#codex">3. Codex</a><a href="#models">4. 모델 고르기</a><a href="#trouble">5. 문제 해결</a><a href="#files">6. 파일 위치</a></nav>
+
+<h2 id="overview">구성 한눈에 보기</h2>
+<div class="card">
+  <div class="flow"><span>Orca</span><i>→ 실행</i><span>OpenCode / Codex</span><i>→ API</i><span><code>http://127.0.0.1:8080/v1</code></span><i>→</i><span>llama-server</span><i>→</i><span>로컬 모델 (qwen36 등)</span></div>
+  <ul>
+    <li>인터넷·API 키·사용료 없이 맥 안에서만 돌아갑니다.</li>
+    <li>포트 <code>8080</code>에는 <b>한 번에 한 모델</b>만 켜집니다. 에이전트에서 어떤 모델 이름을 고르든 <b>지금 켜져 있는 모델</b>이 답합니다.</li>
+    <li>확인된 동작 (2026-12-12): <span class="ok">OpenCode + qwen36 파일 생성 성공(약 25초)</span>, <span class="ok">Codex <code>--profile local</code> + qwen36 성공(약 37초)</span>.</li>
+  </ul>
+</div>
+
+<h2 id="start">1. 로컬 LLM 서버 켜기 (항상 먼저)</h2>
+<div class="card">
+<p>터미널에서:</p>
+<pre><code>cd ~/Documents/myApp/LocalAI_QWEB4-35B
+./scripts/llm.sh qwen36        # 코딩 추천 1 — 준비 완료 메시지가 나올 때까지 10~30초</code></pre>
+<table>
+<tr><th>명령</th><th>모델</th><th>용도</th></tr>
+<tr><td><code>./scripts/llm.sh qwen36</code></td><td>Qwen3.6-35B-A3B (17.7GB)</td><td>코딩 기본 추천</td></tr>
+<tr><td><code>./scripts/llm.sh gemma4</code></td><td>Gemma 4 26B-A4B (13.6GB)</td><td>가벼움 — 다른 앱과 함께 쓸 때</td></tr>
+<tr><td><code>./scripts/llm.sh qwen36-ab</code></td><td>Qwen3.6 검열해제판 (18.7GB)</td><td>일반 모델이 거절할 때</td></tr>
+<tr><td><code>./scripts/llm.sh qwen4</code></td><td>Qwen4-35B-A3B 검열해제</td><td>영상 파이프라인 기본</td></tr>
+<tr><td><code>THINK=on ./scripts/llm.sh qwen36</code></td><td colspan="2">생각(추론) 모드 켜기 — 어려운 문제에서 정확도↑, 속도↓ (기본은 꺼짐)</td></tr>
+<tr><td><code>./scripts/llm.sh stop</code></td><td colspan="2">서버 끄기 → 메모리 약 18GB 반환</td></tr>
+</table>
+<div class="note">메뉴 막대 <code>M ..G</code>를 클릭하면 <b>LLM 서버: qwen36</b>처럼 켜진 모델이 보이고, 거기서 끌 수도 있습니다.</div>
+</div>
+
+<h2 id="opencode">2. Orca에서 OpenCode로 쓰기 (추천)</h2>
+<div class="card">
+<p>OpenCode 설정(<code>~/.config/opencode/opencode.json</code>)에 <b>local</b> 공급자와 모델 5개가 등록되어 있습니다:
+<code>local/qwen36</code> · <code>local/gemma4</code> · <code>local/qwen36-ab</code> · <code>local/gemma4-ab</code> · <code>local/qwen4</code></p>
+
+<h3>방법 A — Orca 모델 목록에서 고르기</h3>
+<ol>
+  <li>서버를 켭니다 (<code>./scripts/llm.sh qwen36</code>).</li>
+  <li>Orca에서 새 작업/에이전트를 열고 에이전트로 <b>OpenCode</b>를 선택합니다.</li>
+  <li>모델 목록에서 <b><code>local/qwen36</code></b>을 고릅니다. Orca는 <code>opencode models</code> 명령으로 목록을 읽어 오므로 위 5개가 함께 나타납니다.</li>
+</ol>
+
+<h3>방법 B — OpenCode 기본 인자로 고정</h3>
+<p>Orca 설정의 에이전트 항목에서 OpenCode의 <b>기본 인자(default arguments)</b>에 다음을 넣으면 매번 고르지 않아도 됩니다.</p>
+<pre><code>-m local/qwen36</code></pre>
+<div class="note warn">Orca는 에이전트별 기본 인자·환경변수 설정을 지원합니다. 다만 메뉴 이름과 위치는 Orca 버전에 따라 다를 수 있습니다. 설정 화면에서 OpenCode 항목을 찾아 주세요.</div>
+
+<h3>방법 C — 터미널에서 직접</h3>
+<pre><code>cd 작업할_프로젝트
+opencode -m local/qwen36                 # 대화형(TUI). 안에서 /models 로 모델 변경
+opencode run -m local/qwen36 "할 일"      # 한 번만 실행</code></pre>
+</div>
+
+<h2 id="codex">3. Orca에서 Codex로 쓰기</h2>
+<div class="card">
+<p>Codex 프로필 <code>local</code>을 <code>~/.codex/local.config.toml</code>에 만들어 두었습니다. 기존 <code>~/.codex/config.toml</code>은 그대로입니다.</p>
+<ol>
+  <li>서버를 켭니다 (<code>./scripts/llm.sh qwen36</code>).</li>
+  <li>Orca 설정에서 Codex의 <b>기본 인자</b>에 <code>--profile local</code>을 넣습니다.</li>
+  <li>Codex의 <b>환경변수</b>에 <code>LOCAL_LLM_KEY=local</code>을 넣습니다. 터미널은 <code>~/.zshrc</code>에 이미 있지만, Orca가 실행하는 Codex는 이 파일을 읽지 않을 수 있습니다.</li>
+</ol>
+<p>터미널에서 직접:</p>
+<pre><code>codex --profile local                                   # 대화형
+codex exec --profile local "할 일" &lt; /dev/null           # 한 번만 실행 (입력 대기 방지)</code></pre>
+<div class="note">평소처럼 클라우드 Codex를 쓰려면 <code>--profile local</code> 없이 실행하면 됩니다. 로컬 설정은 프로필을 지정할 때만 적용됩니다.</div>
+</div>
+
+<h2 id="models">4. 어떤 모델을 고를까</h2>
+<div class="card">
+<table>
+<tr><th>상황</th><th>추천</th></tr>
+<tr><td>일반 코딩 (함수 작성, 버그 수정, 스크립트)</td><td><code>qwen36</code></td></tr>
+<tr><td>브라우저·영상 편집 등 다른 앱도 무겁게 쓰는 중</td><td><code>gemma4</code> (메모리 약 4GB 덜 씀)</td></tr>
+<tr><td>보안 도구 등 일반 모델이 거절하는 요청</td><td><code>qwen36-ab</code></td></tr>
+<tr><td>여러 파일에 걸친 큰 리팩터링, 까다로운 디버깅</td><td>로컬 모델보다 클라우드 에이전트(Claude Code 등)가 확실히 낫습니다.</td></tr>
+</table>
+<p>속도·코딩 점수·메모리·온도 측정값은 <code>reports/llm_bench_*.html</code> 보고서에 있습니다.</p>
+</div>
+
+<h2 id="trouble">5. 문제 해결</h2>
+<div class="card">
+<table>
+<tr><th>증상</th><th>원인 · 해결</th></tr>
+<tr><td><code>Loading model</code> / 503 오류, 재시도 반복</td><td>모델이 아직 로딩 중입니다. <code>llm.sh</code>가 <b>준비 완료</b>를 띄울 때까지 기다리세요.</td></tr>
+<tr><td><code>server is shutting down</code>, 연결 거부</td><td>서버가 꺼졌습니다. 이미지·영상 생성(<code>gen_image.sh</code>, <code>talk.sh</code> 등)은 메모리를 확보하려고 <b>LLM 서버를 자동으로 끕니다</b>. 생성이 끝나면 <code>./scripts/llm.sh qwen36</code>으로 다시 켜세요. 끄지 않으려면 <code>KEEP_LLM=1</code>을 붙이되, 24GB에서는 스왑 때문에 둘 다 느려집니다.</td></tr>
+<tr><td>고른 모델과 다른 모델이 답하는 것 같음</td><td>포트 8080에 켜진 모델이 답합니다. 메뉴 막대에서 켜진 모델을 확인하고 <code>llm.sh</code>로 바꾸세요.</td></tr>
+<tr><td>메뉴 막대 <code>M</code>이 주황·빨강</td><td>메모리가 부족합니다. 브라우저 탭과 큰 앱을 닫거나 <code>gemma4</code>로 바꾸세요.</td></tr>
+<tr><td>점점 느려짐, 온도 90°C 이상</td><td>팬이 없는 Air라 열 때문에 속도가 제한됩니다. 거치대 등으로 바닥을 띄우고, 긴 작업은 잠깐씩 쉬게 해 주세요.</td></tr>
+<tr><td>Codex가 응답 없이 멈춤</td><td><code>codex exec</code>는 입력을 기다립니다. 끝에 <code>&lt; /dev/null</code>을 붙이세요.</td></tr>
+<tr><td>Codex: <code>LOCAL_LLM_KEY</code> 관련 오류</td><td>환경변수가 없는 것입니다. Orca의 Codex 환경변수 설정에 <code>LOCAL_LLM_KEY=local</code>을 넣으세요.</td></tr>
+<tr><td>모델 없음 오류</td><td><code>./scripts/get_llm.sh qwen36</code> (또는 <code>gemma4</code>, <code>qwen36-ab</code>, <code>gemma4-ab</code>)으로 받으세요.</td></tr>
+<tr><td>서버가 안 켜짐</td><td>로그를 보세요: <code>outputs/.llm_server.log</code></td></tr>
+</table>
+</div>
+
+<h2 id="files">6. 파일 위치</h2>
+<div class="card">
+<table>
+<tr><th>파일</th><th>역할</th></tr>
+<tr><td><code>scripts/llm.sh</code></td><td>모델 전환·켜기·끄기</td></tr>
+<tr><td><code>scripts/server.sh</code></td><td>llama-server 실행 설정 (<code>LLM=</code>, <code>CTX=</code>, <code>THINK=</code>)</td></tr>
+<tr><td><code>scripts/get_llm.sh</code>, <code>scripts/llm_models.sh</code></td><td>모델 다운로드 · 모델 목록</td></tr>
+<tr><td><code>scripts/free_llm.sh</code></td><td>이미지·영상 생성 전에 LLM 서버를 자동으로 끔</td></tr>
+<tr><td><code>scripts/llm_bench.py</code></td><td>성능 측정 → <code>reports/</code> HTML 보고서</td></tr>
+<tr><td><code>~/.config/opencode/opencode.json</code></td><td>OpenCode 로컬 공급자 설정</td></tr>
+<tr><td><code>~/.codex/local.config.toml</code></td><td>Codex <code>local</code> 프로필</td></tr>
+<tr><td><code>~/SwiftBar/ram.10s.sh</code></td><td>메뉴 막대 메모리 표시</td></tr>
+<tr><td><code>models/llm/</code></td><td>코딩 모델 파일 (qwen36, gemma4, qwen36-ab …)</td></tr>
+</table>
+</div>
+</html>

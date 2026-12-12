@@ -1,0 +1,22 @@
+# 대용량·환경 (setup 스크립트로 다시 받음)
+models/
+.venv/
+image/
+video/
+llama.cpp/
+*.gguf
+*.safetensors
+
+# 생성 결과물·로그
+outputs/
+*.log
+*.zip
+.DS_Store
+
+# 개인 작업용 (저장소 주제 밖)
+commands/
+scripts/gen_city_nude.sh
+scripts/gen_french_nude.sh
+scripts/gen_sheer10.sh
+scripts/gen_world.py
+scripts/gen_batch20.sh

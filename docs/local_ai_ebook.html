@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 맥북에어 로컬 AI 완전 활용서</title>
+<style>
+:root{--bg:#f6f3ee;--paper:#fffdf9;--fg:#2b2620;--sub:#7a7065;--line:#e8e1d6;--accent:#b4532a;--accent2:#2f6f6a;--code:#f1ece3;--tip:#eef6f4;--warn:#fbefe6}
+@media (prefers-color-scheme:dark){:root{--bg:#151311;--paper:#1e1b18;--fg:#ece6dc;--sub:#a59b8e;--line:#332e28;--accent:#e08a5f;--accent2:#6fc0b8;--code:#2a2622;--tip:#1c2a28;--warn:#2e221b}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.85 "Apple SD Gothic Neo","Noto Serif KR",-apple-system,serif}
+.book{max-width:820px;margin:0 auto;padding:0 20px 120px}
+.page{background:var(--paper);border-radius:6px;box-shadow:0 2px 18px #0000001a;padding:64px 72px;margin:36px 0}
+@media (max-width:700px){.page{padding:36px 24px}}
+.cover{text-align:center;padding:120px 60px;background:linear-gradient(160deg,var(--paper),var(--bg))}
+.cover .kicker{letter-spacing:.3em;color:var(--accent);font-size:13px;font-family:-apple-system,sans-serif}
+.cover h1{font-size:42px;line-height:1.3;margin:24px 0 16px}
+.cover .lead{color:var(--sub);font-size:18px}
+.cover .meta{margin-top:64px;color:var(--sub);font-size:14px;font-family:-apple-system,sans-serif}
+.chap{font-family:-apple-system,sans-serif;color:var(--accent);font-size:13px;letter-spacing:.2em;margin-bottom:6px}
+h2{font-size:30px;line-height:1.35;margin:0 0 24px}
+h3{font-size:20px;margin:40px 0 10px;color:var(--accent2);font-family:-apple-system,"Apple SD Gothic Neo",sans-serif}
+p{margin:0 0 16px;text-align:justify;word-break:keep-all}
+.drop::first-letter{float:left;font-size:58px;line-height:.9;padding:6px 10px 0 0;color:var(--accent);font-weight:700}
+code{background:var(--code);padding:1px 6px;border-radius:4px;font:14px ui-monospace,SFMono-Regular,Menlo,monospace}
+pre{background:var(--code);padding:16px 18px;border-radius:8px;overflow-x:auto;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;margin:12px 0 20px}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:12px 0 24px;font:15px/1.6 -apple-system,"Apple SD Gothic Neo",sans-serif}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{color:var(--sub);font-weight:600;font-size:13px}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.box{border-radius:8px;padding:16px 20px;margin:18px 0;font:15.5px/1.75 -apple-system,"Apple SD Gothic Neo",sans-serif}
+.tip{background:var(--tip);border-left:4px solid var(--accent2)}
+.warn{background:var(--warn);border-left:4px solid var(--accent)}
+.box b:first-child{display:block;margin-bottom:4px}
+.toc ol{padding-left:0;list-style:none;counter-reset:c}
+.toc li{counter-increment:c;padding:10px 0;border-bottom:1px dotted var(--line);font-family:-apple-system,"Apple SD Gothic Neo",sans-serif}
+.toc li::before{content:counter(c,decimal-leading-zero);color:var(--accent);margin-right:16px;font-weight:700}
+.toc a{color:var(--fg);text-decoration:none}
+.toc span{color:var(--sub);font-size:14px;margin-left:8px}
+.meter{display:flex;align-items:center;gap:10px;font:14px -apple-system,sans-serif;margin:6px 0}
+.meter .bar{flex:1;height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.meter .fill{height:100%;background:var(--accent2)}
+.meter .lab{width:150px}
+.meter .val{width:90px;text-align:right;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0}
+.card{border:1px solid var(--line);border-radius:8px;padding:14px 16px;font:15px/1.65 -apple-system,"Apple SD Gothic Neo",sans-serif}
+.card h4{margin:0 0 6px;font-size:16px}
+.card .big{font-size:26px;font-weight:700;color:var(--accent)}
+.foot{color:var(--sub);font-size:13px;font-family:-apple-system,sans-serif;margin-top:28px}
+nav.top{position:sticky;top:0;background:var(--bg);padding:10px 0;font:13px -apple-system,sans-serif;z-index:2;border-bottom:1px solid var(--line)}
+nav.top a{color:var(--sub);margin-right:12px;text-decoration:none}
+@media print{body{background:#fff}.page{box-shadow:none;break-after:page;margin:0;border-radius:0}nav.top{display:none}}
+</style>
+<div class="book">
+
+<nav class="top"><a href="#toc">목차</a><a href="#c1">1</a><a href="#c2">2</a><a href="#c3">3</a><a href="#c4">4</a><a href="#c5">5</a><a href="#c6">6</a><a href="#c7">7</a><a href="#c8">8</a><a href="#c9">부록</a></nav>
+
+<section class="page cover">
+  <div class="kicker">LOCAL AI HANDBOOK</div>
+  <h1>내 맥북에어<br>로컬 AI 완전 활용서</h1>
+  <div class="lead">인터넷도, 사용료도 없이 — 24GB 맥 한 대로 글·코드·사진·영상·목소리까지</div>
+  <div class="meta">MacBook Air M5 · 24GB 통합 메모리 · 팬 없음<br>2026년 12월 판 · 모든 수치는 이 맥에서 직접 측정</div>
+</section>
+
+<section class="page toc" id="toc">
+  <div class="chap">CONTENTS</div>
+  <h2>목차</h2>
+  <ol>
+    <li><a href="#c1">이 맥 안의 AI 작업실</a><span>무엇이 들어 있나</span></li>
+    <li><a href="#c2">모델 라인업</a><span>누가 무엇을 잘하나</span></li>
+    <li><a href="#c3">코딩 — Orca·OpenCode·Codex</a><span>로컬 코딩 비서</span></li>
+    <li><a href="#c4">글쓰기·요약·번역·분석</a><span>웹 채팅과 API</span></li>
+    <li><a href="#c5">실사 사진 — Z-Image와 LoRA</a><span>피부 질감까지</span></li>
+    <li><a href="#c6">영상과 말하는 인물</a><span>관장님 영상 만들기</span></li>
+    <li><a href="#c7">최대 활용치 — 숫자로 보는 한계</a><span>속도·길이·메모리·열</span></li>
+    <li><a href="#c8">함께 쓰기와 튜닝 레시피</a><span>메모리 예산과 발열 관리</span></li>
+    <li><a href="#c9">부록 — 명령어 한 장 정리 · 문제 해결</a><span></span></li>
+  </ol>
+</section>
+
+<!-- 1 -->
+<section class="page" id="c1">
+  <div class="chap">CHAPTER 01</div>
+  <h2>이 맥 안의 AI 작업실</h2>
+  <p class="drop">이 맥북에어에는 서로 다른 일을 하는 AI 여러 개가 들어 있습니다. 글과 코드를 쓰는 언어 모델, 사진을 그리는 이미지 모델, 사진을 움직이게 하는 영상 모델, 그리고 한국어를 소리 내 읽는 음성 장치입니다. 모두 이 맥 안에서만 돌아가므로 인터넷 연결도, 사용료도, 외부 검열도 없습니다.</p>
+  <p>대신 한계가 하나 있습니다. 24GB 메모리를 CPU와 GPU가 함께 쓰는데, 큰 AI 하나가 15~20GB를 차지합니다. 그래서 이 책의 첫 번째 원칙은 이것입니다.</p>
+  <div class="box tip"><b>원칙 1. 무거운 AI는 한 번에 하나씩</b>글 AI를 켜 둔 채 사진이나 영상을 만들면 메모리가 넘쳐 디스크(스왑)를 쓰게 되고, 둘 다 몇 배로 느려집니다. 이 시스템은 사진·영상 생성을 시작할 때 글 AI를 <b>자동으로 꺼서</b> 이 문제를 막습니다.</div>
+  <div class="box tip"><b>원칙 2. 팬이 없으니 열은 시간으로 관리</b>무거운 작업을 하면 칩 온도가 몇십 초 만에 90°C를 넘습니다. 맥은 스스로 속도를 낮춰 버티지만, 긴 작업은 <code>cool_run.py</code>로 80°C에서 쉬고 74°C에서 다시 달리게 하면 안정적입니다.</div>
+  <h3>메뉴 막대 두 개만 보면 됩니다</h3>
+  <table>
+    <tr><th>표시</th><th>뜻</th><th>색</th></tr>
+    <tr><td><code>C 72° G 80°</code></td><td>CPU·GPU 온도</td><td>회색 정상 · 주황 75°C↑ · 빨강 90°C↑</td></tr>
+    <tr><td><code>M 16.7G</code></td><td>메모리 사용량 (24GB 중)</td><td>회색 정상 · 주황 85%↑ · 빨강 95%↑</td></tr>
+  </table>
+  <p><code>M</code>을 누르면 지금 켜진 글 AI 이름과 메모리, 사진·영상 생성 여부가 보이고, 글 AI를 바로 끌 수도 있습니다.</p>
+</section>
+
+<!-- 2 -->
+<section class="page" id="c2">
+  <div class="chap">CHAPTER 02</div>
+  <h2>모델 라인업</h2>
+  <p>각 모델의 이름 뒤 <b>A3B</b>, <b>A4B</b>는 "전체 중 3B(30억)·4B 개만 골라 쓴다"는 뜻입니다. 이런 구조(MoE)는 몸집은 크지만 매번 일부만 쓰기 때문에, 팬 없는 맥에서도 빠르게 돌아갑니다.</p>
+  <h3>글·코드 AI (포트 8080, 한 번에 하나)</h3>
+  <table>
+    <tr><th>이름</th><th>정체</th><th>크기</th><th>잘하는 일</th></tr>
+    <tr><td><b>qwen36</b></td><td>Qwen3.6-35B-A3B</td><td class="n">17.7GB</td><td>코딩 1순위. 가장 빠름</td></tr>
+    <tr><td><b>gemma4</b></td><td>Gemma 4 26B-A4B</td><td class="n">13.6GB</td><td>가벼움. 다른 앱과 함께 쓸 때</td></tr>
+    <tr><td><b>qwen36-ab</b></td><td>Qwen3.6 검열해제판</td><td class="n">18.7GB</td><td>일반 모델이 거절하는 요청</td></tr>
+    <tr><td><b>qwen4</b></td><td>Qwen4-35B-A3B 검열해제</td><td class="n">20.5GB + SSD 11.5GB</td><td>이미지 입력(비전), 초장문 컨텍스트, 실사 프롬프트 작성</td></tr>
+  </table>
+  <h3>사진·영상·목소리</h3>
+  <table>
+    <tr><th>도구</th><th>정체</th><th>잘하는 일</th></tr>
+    <tr><td>사진</td><td>Z-Image-Turbo (mflux, 4비트) + LoRA 6종</td><td>실사 인물, 피부 질감, 스냅 사진</td></tr>
+    <tr><td>영상</td><td>LTX-2.3 Distilled (ltx-2-mlx, 4비트)</td><td>사진→영상, 글→영상, <b>음성→입 모양(a2v)</b></td></tr>
+    <tr><td>목소리</td><td>macOS 한국어 음성(Yuna 등) + 발음 변환기</td><td>대본 읽기. 표준 발음 규칙 자동 적용</td></tr>
+  </table>
+  <h3>피부 LoRA 성적표 (같은 시드 비교)</h3>
+  <table>
+    <tr><th>순위</th><th>구성</th><th>평가</th></tr>
+    <tr><td>1</td><td>PhysioShade 0.8</td><td>모공·요철·붉은기 가장 뚜렷</td></tr>
+    <tr><td>2</td><td>Snapshot 0.55 + PhysioShade 0.5 + GrainScape 0.3</td><td>촘촘하고 자연스러운 사진 느낌</td></tr>
+    <tr><td>3</td><td>Snapshot 0.65</td><td>미세 모공</td></tr>
+    <tr><td>✗</td><td>기존 realism</td><td>오히려 피부를 뽀얗게 지움 — 모공 목적이면 빼기</td></tr>
+  </table>
+</section>
+
+<!-- 3 -->
+<section class="page" id="c3">
+  <div class="chap">CHAPTER 03</div>
+  <h2>코딩 — Orca · OpenCode · Codex</h2>
+  <p class="drop">코딩 AI는 두 단계로 씁니다. 먼저 맥 안에 "AI 서버"를 켜고, 그다음 평소 쓰는 코딩 도구가 그 서버에 질문하게 합니다. 서버 주소는 항상 <code>http://127.0.0.1:8080/v1</code>입니다.</p>
+  <pre><code>cd ~/Documents/myApp/LocalAI_QWEB4-35B
+./scripts/llm.sh qwen36          # 켜기 (5~10초)
+./scripts/llm.sh stop            # 끄기</code></pre>
+  <h3>Orca에서</h3>
+  <p>에이전트로 <b>OpenCode</b>를 고르고 모델 목록에서 <code>local/qwen36</code>을 선택합니다. 매번 고르기 귀찮다면 Orca 설정에서 OpenCode 기본 인자에 <code>-m local/qwen36</code>을 넣어 둡니다. Codex를 쓰려면 기본 인자 <code>--profile local</code>, 환경변수 <code>LOCAL_LLM_KEY=local</code>을 넣습니다. 자세한 화면별 안내는 <code>docs/orca_local_llm_manual.html</code>에 있습니다.</p>
+  <h3>잘 맞는 일 · 안 맞는 일</h3>
+  <div class="grid">
+    <div class="card"><h4>✅ 맡기세요</h4>함수·스크립트 작성, 버그 고치기, 코드 설명, 에러 메시지 해석, 테스트 작성, 정규식, 쉘 명령 만들기, 한 파일 안의 리팩터링</div>
+    <div class="card"><h4>⚠️ 클라우드가 낫습니다</h4>여러 파일에 걸친 큰 설계 변경, 원인을 모르는 까다로운 디버깅, 수십 단계를 스스로 이어 가는 긴 에이전트 작업</div>
+  </div>
+  <div class="box tip"><b>최대 활용 팁</b>① 작업 하나를 작게 쪼개서 맡기면 로컬 모델의 정확도가 크게 올라갑니다. ② 어려운 문제는 <code>THINK=on ./scripts/llm.sh qwen36</code>으로 생각 모드를 켜세요. 느리지만 정확해집니다. ③ 측정 결과 코딩 5문제는 세 모델 모두 만점이었으니, 평소에는 가장 빠른 qwen36이면 충분합니다.</div>
+</section>
+
+<!-- 4 -->
+<section class="page" id="c4">
+  <div class="chap">CHAPTER 04</div>
+  <h2>글쓰기 · 요약 · 번역 · 분석</h2>
+  <p class="drop">서버를 켠 뒤 브라우저에서 <code>http://localhost:8080</code>을 열면 채팅 화면이 나옵니다. 여기서 바로 대화하거나 문서를 붙여 넣어 요약·번역·교정을 맡길 수 있습니다. 모든 내용이 맥 밖으로 나가지 않으므로 사적인 문서도 안심하고 넣을 수 있습니다.</p>
+  <h3>이런 일에 쓰세요</h3>
+  <table>
+    <tr><th>일</th><th>추천 모델</th><th>팁</th></tr>
+    <tr><td>긴 문서 요약, 회의록 정리</td><td>qwen36</td><td>"핵심 5줄 + 할 일 목록"처럼 형식을 지정</td></tr>
+    <tr><td>번역, 문장 다듬기</td><td>qwen36 / gemma4</td><td>원하는 말투(존댓말, 블로그체)를 명시</td></tr>
+    <tr><td>사진 내용 분석, 참고 이미지에서 프롬프트 뽑기</td><td>qwen4 (<code>VISION=1</code>)</td><td>스튜디오에서 <code>Cmd+V</code>로 붙여넣기</td></tr>
+    <tr><td>매우 긴 자료 통째로 읽기</td><td>qwen4</td><td><code>CTX=131072</code>부터 조금씩 늘리기</td></tr>
+    <tr><td>실사 이미지·영상 프롬프트 작성</td><td>qwen4</td><td>스튜디오(<code>./scripts/studio.sh</code>)가 자동으로 사용</td></tr>
+    <tr><td>내 프로그램에서 호출</td><td>아무 모델</td><td>OpenAI 방식 그대로: <code>examples/ask.py</code> 참고</td></tr>
+  </table>
+  <div class="box warn"><b>주의</b>로컬 모델은 사실을 그럴듯하게 지어낼 수 있습니다. 숫자·날짜·인용은 꼭 원문과 대조하세요. 발음 변환 실험에서도 LLM은 "정말"을 "제랄"로 지어냈습니다. 그래서 정확해야 하는 규칙 작업은 코드로 처리하도록 바꿨습니다(6장).</div>
+</section>
+
+<!-- 5 -->
+<section class="page" id="c5">
+  <div class="chap">CHAPTER 05</div>
+  <h2>실사 사진 — Z-Image와 LoRA</h2>
+  <p class="drop">사진은 Z-Image-Turbo가 그립니다. 9단계만에 그리는 빠른 모델이라, 이 맥에서 768×1024 한 장을 약 45~50초에 완성합니다. 여기에 LoRA라는 작은 보정 파일(85~170MB)을 섞어 피부 질감이나 사진 느낌을 조절합니다.</p>
+  <pre><code># 한 장
+WIDTH=768 HEIGHT=1024 STEPS=9 \
+LORA="models/loras/physioshade_zit.safetensors:0.8" \
+./scripts/gen_image.sh "physioshade, close-up portrait of an adult woman, visible skin pores, peach fuzz, soft side lighting, 85mm"
+
+# 여러 장 (모델을 한 번만 불러와서 훨씬 빠름)
+image/.venv/bin/python scripts/zimage_batch.py --jobs jobs.jsonl --steps 9 --width 768 --height 1024</code></pre>
+  <h3>모공·솜털을 살리는 다섯 가지</h3>
+  <ol>
+    <li><b>LoRA</b>: PhysioShade 0.8을 기본으로 쓰세요. 기존 realism LoRA는 빼세요.</li>
+    <li><b>단어</b>: <code>visible skin pores, fine vellus hair, unretouched</code>는 넣고, <code>flawless, smooth, airbrushed</code>는 빼세요.</li>
+    <li><b>구도</b>: 얼굴이 크게 나와야 모공이 보입니다. close-up, 85mm.</li>
+    <li><b>빛</b>: 옆에서 비스듬히 오는 빛(side lighting)이 질감을 드러냅니다.</li>
+    <li><b>해상도</b>: 640×864보다 768×1024 이상. 더 키우려면 확대 후 img2img로 한 번 더 그립니다.</li>
+  </ol>
+  <div class="box tip"><b>LoRA 섞기</b><code>LORA="a.safetensors:0.55,b.safetensors:0.5,c.safetensors:0.3"</code>처럼 쉼표로 여러 개를 줄 수 있습니다. 강도 합이 1.5를 넘으면 얼굴이 무너지기 쉬우니 각각 낮춰 섞으세요.</div>
+  <div class="box warn"><b>지키는 선</b>인물은 항상 성인으로 명시하고, 실존 인물(연예인 등)을 닮게 하는 LoRA나 프롬프트는 쓰지 않습니다. 같은 얼굴이 필요하면 시드를 고정한 가상 인물을 만드세요.</div>
+</section>
+
+<!-- 6 -->
+<section class="page" id="c6">
+  <div class="chap">CHAPTER 06</div>
+  <h2>영상과 말하는 인물</h2>
+  <p class="drop">LTX-2.3은 사진 한 장을 4초 남짓한 영상으로 움직이게 합니다. 특히 <b>a2v</b> 기능은 목소리를 듣고 그에 맞춰 입을 움직이므로, 가상 인물이 관장이 되어 전시를 설명하는 영상을 맥 한 대로 만들 수 있습니다.</p>
+  <h3>관장님 영상 — 명령 하나</h3>
+  <pre><code>./scripts/talk.sh --image 인물사진.png --crop \
+  --lines "안녕하세요, 이 도서관의 관장입니다.|우리 도서관에는 책이 많이 있습니다."</code></pre>
+  <p>문장(<code>|</code>로 구분)마다 ① 표준 발음으로 바꾸고 ② 목소리를 만들고 ③ 입 모양에 맞춘 4초 안팎의 클립을 만든 뒤 ④ 이어 붙입니다. 온도 관리가 자동으로 걸립니다.</p>
+  <h3>입이 잘 움직이게 하는 법 (실험으로 확인)</h3>
+  <table>
+    <tr><th>했더니</th><th>결과</th></tr>
+    <tr><td>상반신 사진 + "gentle smile"</td><td>입을 다문 채 미소만 지음 ✗</td></tr>
+    <tr><td>얼굴·어깨로 자른 사진(<code>--crop</code>) + "말하는 중, 대사 인용"</td><td>음절마다 입이 열리고 닫힘 ✓</td></tr>
+  </table>
+  <h3>발음 — 규칙을 코드로</h3>
+  <p>대본의 표기를 "소리 나는 대로" 바꿔서 음성에 넣습니다. 연음, 비음화, 유음화, 경음화, 유기음화, 구개음화, ㅎ탈락, '의' 발음, 그리고 ㄴ첨가·사이시옷 예외 사전까지 코드로 구현했습니다. 규칙 예시 80개 중 79개가 맞았고, 틀린 하나도 고쳤습니다. 숫자와 영어만 글 AI가 먼저 한글 읽기로 바꿉니다.</p>
+  <pre><code>python3 scripts/ko_g2p.py "같이 입학을 축하해요."     →  가치 이파글 추카해요.</code></pre>
+  <div class="box tip"><b>목소리 바꾸기</b><code>VOICE=Eddy</code>(남성), <code>VOICE=Grandpa</code> 등. 말 빠르기는 <code>RATE=160</code>처럼 조절합니다.</div>
+</section>
+
+<!-- 7 -->
+<section class="page" id="c7">
+  <div class="chap">CHAPTER 07</div>
+  <h2>최대 활용치 — 숫자로 보는 한계</h2>
+  <p class="drop">아래 수치는 모두 이 맥에서 같은 조건으로 직접 잰 값입니다. 생성 속도 기준으로, 사람이 글을 읽는 속도는 초당 5~8토큰입니다.</p>
+  <h3>글 AI 속도 (생각 모드 끔)</h3>
+  <div class="meter"><span class="lab">qwen36</span><span class="bar"><span class="fill" style="width:100%"></span></span><span class="val">36.1 tok/s</span></div>
+  <div class="meter"><span class="lab">gemma4</span><span class="bar"><span class="fill" style="width:89%"></span></span><span class="val">32.3 tok/s</span></div>
+  <div class="meter"><span class="lab">qwen4 (NGL 24)</span><span class="bar"><span class="fill" style="width:48%"></span></span><span class="val">17.3 tok/s</span></div>
+  <h3>긴 코드·문서 읽기 속도</h3>
+  <div class="meter"><span class="lab">qwen36</span><span class="bar"><span class="fill" style="width:100%"></span></span><span class="val">616 tok/s</span></div>
+  <div class="meter"><span class="lab">gemma4</span><span class="bar"><span class="fill" style="width:99.6%"></span></span><span class="val">614 tok/s</span></div>
+  <div class="meter"><span class="lab">qwen4 (NGL 24)</span><span class="bar"><span class="fill" style="width:16%"></span></span><span class="val">99 tok/s</span></div>
+  <h3>한눈에 보는 최대치</h3>
+  <div class="grid">
+    <div class="card"><h4>글</h4><div class="big">A4 1장 ≈ 40초</div>qwen36 기준 약 1,500자. 5,000줄 코드 읽기 ≈ 1분</div>
+    <div class="card"><h4>대화 길이</h4><div class="big">64K 토큰</div>코딩 모델 기본값(책 한 권의 몇 장 분량). 더 늘리면 메모리 증가</div>
+    <div class="card"><h4>사진</h4><div class="big">1장 ≈ 50초</div>768×1024, 9단계. 시간당 약 40장(온도 관리 시 감소)</div>
+    <div class="card"><h4>영상</h4><div class="big">4초 ≈ 6~10분</div>512×768. 1분 영상 ≈ 15클립 ≈ 2~2.5시간</div>
+    <div class="card"><h4>발음 변환</h4><div class="big">즉시</div>규칙 기반. 서버 불필요</div>
+    <div class="card"><h4>코딩 정확도</h4><div class="big">5 / 5</div>자동 채점 5문제, 세 모델 모두 만점</div>
+  </div>
+  <h3>메모리를 얼마나 쓰나</h3>
+  <table>
+    <tr><th>작업</th><th>AI가 쓰는 메모리</th><th>남는 여유 (24GB, 시스템 약 5GB 제외)</th></tr>
+    <tr><td>글 AI qwen36</td><td class="n">약 17~18GB</td><td>약 1~2GB — 가벼운 앱만</td></tr>
+    <tr><td>글 AI gemma4</td><td class="n">약 14GB</td><td>약 5GB — 브라우저·편집기 가능</td></tr>
+    <tr><td>사진 생성</td><td class="n">약 10GB</td><td>약 9GB</td></tr>
+    <tr><td>영상 생성</td><td class="n">약 11~12GB</td><td>약 7GB</td></tr>
+  </table>
+  <h3>이 맥으로는 어려운 것</h3>
+  <ul>
+    <li>70B 이상 모델: 메모리에 들어가지 않습니다. SSD로 나눠 돌리면 너무 느립니다.</li>
+    <li>글 AI와 사진·영상을 동시에 돌리기: 스왑 때문에 둘 다 몇 배로 느려집니다.</li>
+    <li>한 번에 긴 영상 만들기: 클립을 이어 붙이는 방식으로 해결합니다.</li>
+  </ul>
+  <p class="foot">상세 측정표: <code>reports/llm_bench_*.html</code> (설정별 속도·메모리·온도·전력·코딩·도구 호출)</p>
+</section>
+
+<!-- 8 -->
+<section class="page" id="c8">
+  <div class="chap">CHAPTER 08</div>
+  <h2>함께 쓰기와 튜닝 레시피</h2>
+  <h3>상황별 조합</h3>
+  <table>
+    <tr><th>하고 싶은 일</th><th>이렇게</th></tr>
+    <tr><td>코딩하면서 브라우저·문서 작업</td><td><code>./scripts/llm.sh gemma4</code> — 메모리 여유가 가장 큼</td></tr>
+    <tr><td>코딩에 집중</td><td><code>./scripts/llm.sh qwen36</code> — 다른 큰 앱은 닫기</td></tr>
+    <tr><td>사진 여러 장</td><td>글 AI 끄기(자동) → <code>zimage_batch.py</code></td></tr>
+    <tr><td>영상 만들기</td><td>글 AI 끄기(자동) → <code>talk.sh</code> / <code>gen_video.sh</code>, 전원 연결</td></tr>
+    <tr><td>자는 동안 몰아서</td><td>사진·영상 작업을 스크립트로 줄 세우고 <code>caffeinate -i</code> + 온도 관리</td></tr>
+  </table>
+  <h3>튜닝 레시피</h3>
+  <table>
+    <tr><th>원하는 것</th><th>방법</th><th>대가</th></tr>
+    <tr><td>더 빠르게</td><td>온도 기준 올리기: <code>TEMP_HIGH=85 TEMP_LOW=78</code></td><td>더 뜨거움</td></tr>
+    <tr><td>더 시원하게</td><td><code>TEMP_HIGH=72 TEMP_LOW=66</code>, 노트북 거치대</td><td>느려짐 (대기 시간이 절반 이상)</td></tr>
+    <tr><td>코딩 정확도</td><td><code>THINK=on</code></td><td>답이 늦게 시작됨</td></tr>
+    <tr><td>더 긴 대화</td><td><code>CTX=131072 ./scripts/llm.sh qwen36</code></td><td>메모리 증가</td></tr>
+    <tr><td>사진 디테일</td><td>STEPS=9, 768×1024 이상, PhysioShade</td><td>장당 시간 증가</td></tr>
+    <tr><td>배터리 절약</td><td>시스템 설정 → 배터리 → 저전력 모드</td><td>모든 작업 느려짐</td></tr>
+  </table>
+  <div class="box tip"><b>고급: GPU 메모리 한도</b>macOS는 GPU가 쓸 수 있는 메모리를 전체의 약 2/3로 묶어 둡니다. 측정에서 Qwen3.6을 GPU에 전부 올리는 설정은 이 한도에 걸려 실패했고, 자동 설정으로 일부를 CPU에 두었습니다. 터미널에서 <code>sudo sysctl iogpu.wired_limit_mb=19456</code>으로 한도를 약 19GB로 올리면 더 빨라질 수 있습니다. 대신 다른 앱이 쓸 메모리가 줄고, 재부팅하면 원래대로 돌아갑니다. 관리자 비밀번호가 필요해서 직접 실행하셔야 합니다.</div>
+</section>
+
+<!-- 9 -->
+<section class="page" id="c9">
+  <div class="chap">APPENDIX</div>
+  <h2>부록 — 명령어 한 장 정리</h2>
+  <pre><code># 글·코드 AI
+./scripts/llm.sh qwen36 | gemma4 | qwen36-ab | qwen4 | stop
+THINK=on ./scripts/llm.sh qwen36           # 생각 모드
+./scripts/get_llm.sh gemma4-ab              # 모델 추가 다운로드
+opencode -m local/qwen36                    # 터미널 코딩 비서
+codex --profile local                       # Codex 로컬
+
+# 사진
+./scripts/gen_image.sh "프롬프트"
+LORA="models/loras/physioshade_zit.safetensors:0.8" WIDTH=768 HEIGHT=1024 STEPS=9 ./scripts/gen_image.sh "..."
+
+# 영상 · 말하는 인물
+IMAGE=photo.png ./scripts/gen_video.sh "동작 프롬프트"
+./scripts/talk.sh --image person.png --crop --lines "문장1|문장2"
+
+# 발음 · 목소리
+python3 scripts/ko_g2p.py "문장"
+.venv/bin/python scripts/tts_ko.py "문장" -o out.wav
+
+# 관리
+python3 scripts/cool_run.py -- <명령>       # 온도 관리하며 실행
+.venv/bin/python scripts/llm_bench.py        # 성능 재측정 → reports/
+./scripts/archive_outputs.sh                 # 결과물 정리</code></pre>
+  <h3>문제 해결</h3>
+  <table>
+    <tr><th>증상</th><th>해결</th></tr>
+    <tr><td>Loading model / 503</td><td>로딩 중입니다. <code>llm.sh</code>의 준비 완료를 기다리세요</td></tr>
+    <tr><td>코딩 도구가 갑자기 연결 안 됨</td><td>사진·영상 생성이 글 AI를 껐습니다. 다시 켜세요</td></tr>
+    <tr><td>메뉴 막대 M이 빨강</td><td>큰 앱 닫기, gemma4로 바꾸기</td></tr>
+    <tr><td>영상에서 입이 안 움직임</td><td><code>--crop</code> 쓰기, 프롬프트에서 smile 빼기</td></tr>
+    <tr><td>사진 피부가 매끈함</td><td>realism LoRA 빼고 PhysioShade, flawless 같은 단어 빼기</td></tr>
+    <tr><td>GPU Timeout 오류</td><td>온도 관리 일시정지 중 가끔 생깁니다. 영상 파이프라인은 자동으로 3번까지 재시도합니다</td></tr>
+    <tr><td>디스크 부족</td><td><code>models/llm/</code>에서 안 쓰는 모델, <code>outputs/archive/</code> 정리</td></tr>
+  </table>
+  <p class="foot">함께 보기: <code>docs/orca_local_llm_manual.html</code> (Orca 연결) · <code>reports/llm_bench_*.html</code> (측정 보고서) · <code>README.md</code></p>
+</section>
+
+</div>
+</html>

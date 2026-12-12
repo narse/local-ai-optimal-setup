@@ -1,0 +1,10 @@
+# 로컬 Mac LLM (llama.cpp :8080) — 사용: codex --profile local   (먼저 ./scripts/llm.sh qwen36)
+model = "qwen36"
+model_provider = "local"
+model_context_window = 65536
+
+[model_providers.local]
+name = "Local llama.cpp"
+base_url = "http://127.0.0.1:8080/v1"
+wire_api = "responses"
+env_key = "LOCAL_LLM_KEY"

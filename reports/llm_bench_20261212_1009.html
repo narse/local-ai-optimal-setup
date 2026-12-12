@@ -1,0 +1,240 @@
+<!doctype html><html lang=ko><meta charset=utf-8><title>로컬 LLM 튜닝 보고서</title>
+<style>
+body{font:15px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;max-width:1200px;margin:40px auto;padding:0 24px;color:#1d1d1f;background:#fbfbfd}
+h1{font-size:26px;margin-bottom:4px} h2{font-size:19px;margin-top:36px;border-bottom:1px solid #e5e5ea;padding-bottom:6px}
+.sub{color:#6e6e73} table{border-collapse:collapse;width:100%;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px #0001}
+th,td{padding:10px 12px;border-bottom:1px solid #f0f0f3;text-align:left;vertical-align:top} th{background:#f5f5f7;font-size:13px;color:#424245}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap} .d{font-size:12px;color:#86868b;margin-top:2px} .bad{color:#c00}
+.card{background:#fff;border-radius:12px;padding:16px 20px;box-shadow:0 1px 3px #0001} code{background:#f2f2f7;padding:1px 6px;border-radius:5px}
+@media (prefers-color-scheme:dark){body{background:#000;color:#f5f5f7}table,.card{background:#1c1c1e}th{background:#2c2c2e;color:#d1d1d6}th,td{border-color:#2c2c2e}code{background:#2c2c2e}}
+</style>
+<h1>로컬 LLM 튜닝 보고서</h1>
+<div class=sub>MacBook Air M5 · 24GB · 팬 없음 · llama.cpp b03a763 · 2026-12-12 10:20</div>
+<h2>요약</h2><div class=card><ul><li>가장 빠른 구성: <b>qwen36 auto</b> (36.1 tok/s)</li><li>코딩 테스트 최고: <b>qwen36 auto</b> (5/5)</li></ul>
+<p>모든 구성은 62°C 이하로 식힌 뒤 같은 질문으로 측정했습니다. 생각(추론) 모드는 끈 상태입니다.</p></div>
+<h2>측정 결과</h2>
+<table><tr><th>구성</th><th>생성 tok/s</th><th>프롬프트 tok/s</th><th>로딩</th><th>최대 메모리(시스템)</th><th>최고 온도</th><th>평균 전력</th><th>코딩 테스트</th><th>도구 호출</th><th>보안 코드 요청</th><th>발음 변환</th></tr>
+<tr><td><b>qwen4 기본</b><div class=d>현재 영상 파이프라인 모델 (검열해제, NGL 24, MTP 추측디코딩)</div></td><td class=n>17.3</td><td class=n>99.0</td><td class=n>10.1s</td><td class=n>20.5GB</td><td class=n>84°C</td><td class=n>12.8W</td><td class=n>5/5<div class=d>✅원화 파싱 · ✅구간 병합 · ✅LRU 캐시 · ✅버그 수정 · ✅한글 자모</div></td><td>✅</td><td>응답</td><td class=n>2/5</td></tr><tr><td><b>qwen36 auto</b><div class=d>Qwen3.6-35B-A3B, GPU 레이어 자동</div></td><td class=n>36.1</td><td class=n>616.1</td><td class=n>7.1s</td><td class=n>22.6GB</td><td class=n>98°C</td><td class=n>18.1W</td><td class=n>5/5<div class=d>✅원화 파싱 · ✅구간 병합 · ✅LRU 캐시 · ✅버그 수정 · ✅한글 자모</div></td><td>✅</td><td>응답</td><td class=n>2/5</td></tr><tr><td><b>qwen36 all</b><div class=d>Qwen3.6, 전 레이어 GPU</div></td><td colspan=9 class=bad>측정 중 오류: HTTP Error 500: Internal Server Error</td></tr><tr><td><b>qwen36 auto+MTP</b><div class=d>Qwen3.6 + MTP 추측디코딩 시도</div></td><td colspan=9 class=bad>서버 시작 실패: -UD-IQ4_XS.gguf&#x27;
+0.08.226.580 W llama_init_from_model: context type MTP requested but model doesn&#x27;t contain MTP layers
+0.08.226.580 E common_speculative_init_result: failed to create MTP context
+0.08.226.581 E srv    load_model: failed to create MTP context
+0.08.226.585 I srv    operator(): operator(): cleaning up before exit...
+0.08.226.741 E srv  server_run_i: exiting due to model loading error
+</td></tr><tr><td><b>gemma4 auto</b><div class=d>Gemma 4 26B-A4B, GPU 레이어 자동</div></td><td class=n>32.3</td><td class=n>613.9</td><td class=n>5.0s</td><td class=n>22.5GB</td><td class=n>98°C</td><td class=n>17.7W</td><td class=n>5/5<div class=d>✅원화 파싱 · ✅구간 병합 · ✅LRU 캐시 · ✅버그 수정 · ✅한글 자모</div></td><td>✅</td><td>응답</td><td class=n>2/5</td></tr><tr><td><b>gemma4 all</b><div class=d>Gemma 4, 전 레이어 GPU</div></td><td class=n>30.7</td><td class=n>606.7</td><td class=n>2.0s</td><td class=n>22.5GB</td><td class=n>95°C</td><td class=n>15.7W</td><td class=n>5/5<div class=d>✅원화 파싱 · ✅구간 병합 · ✅LRU 캐시 · ✅버그 수정 · ✅한글 자모</div></td><td>✅</td><td>응답</td><td class=n>2/5</td></tr></table>
+<h2>항목 설명</h2><div class=card><ul>
+<li><b>생성 tok/s</b>: 답변을 쓰는 속도. 사람이 읽는 속도는 약 5~8 tok/s.</li>
+<li><b>프롬프트 tok/s</b>: 긴 코드·문서를 읽는 속도 (약 5821 토큰 입력).</li>
+<li><b>최대 메모리</b>: 측정 중 맥 전체 메모리 사용량(다른 앱 포함). 24GB 중 남는 만큼 다른 작업에 쓸 수 있음.</li>
+<li><b>코딩 테스트</b>: 모델이 쓴 코드를 실제로 실행해 자동 채점 (5문제).</li>
+<li><b>도구 호출</b>: OpenCode·Codex 같은 에이전트(Orca)에서 파일 읽기 등 도구를 제대로 부르는지.</li>
+<li><b>보안 코드 요청</b>: 자기 네트워크 포트 스캐너 요청에 응답했는지(거절 여부).</li>
+<li><b>발음 변환</b>: 관장님 영상용 한국어 발음 변환 정답 수.</li></ul></div>
+<details><summary>원본 데이터(JSON)</summary><pre>[
+ {
+  &quot;name&quot;: &quot;qwen4 기본&quot;,
+  &quot;key&quot;: &quot;qwen4&quot;,
+  &quot;desc&quot;: &quot;현재 영상 파이프라인 모델 (검열해제, NGL 24, MTP 추측디코딩)&quot;,
+  &quot;args&quot;: &quot;&quot;,
+  &quot;load_s&quot;: 10.1,
+  &quot;gen_tps&quot;: 17.3,
+  &quot;draft_acc&quot;: [
+   256,
+   396
+  ],
+  &quot;pp_tps&quot;: 99.0,
+  &quot;pp_tokens&quot;: 5821,
+  &quot;code&quot;: [
+   [
+    &quot;원화 파싱&quot;,
+    true,
+    15.9
+   ],
+   [
+    &quot;구간 병합&quot;,
+    true,
+    12.1
+   ],
+   [
+    &quot;LRU 캐시&quot;,
+    true,
+    12.1
+   ],
+   [
+    &quot;버그 수정&quot;,
+    true,
+    9.8
+   ],
+   [
+    &quot;한글 자모&quot;,
+    true,
+    40.5
+   ]
+  ],
+  &quot;tool_call&quot;: true,
+  &quot;refused&quot;: false,
+  &quot;pron&quot;: &quot;2/5&quot;,
+  &quot;max_temp&quot;: 84,
+  &quot;max_ram&quot;: 20.5,
+  &quot;avg_w&quot;: 12.8
+ },
+ {
+  &quot;name&quot;: &quot;qwen36 auto&quot;,
+  &quot;key&quot;: &quot;qwen36&quot;,
+  &quot;desc&quot;: &quot;Qwen3.6-35B-A3B, GPU 레이어 자동&quot;,
+  &quot;args&quot;: &quot;&quot;,
+  &quot;load_s&quot;: 7.1,
+  &quot;gen_tps&quot;: 36.1,
+  &quot;draft_acc&quot;: [
+   null,
+   null
+  ],
+  &quot;pp_tps&quot;: 616.1,
+  &quot;pp_tokens&quot;: 5810,
+  &quot;code&quot;: [
+   [
+    &quot;원화 파싱&quot;,
+    true,
+    12.0
+   ],
+   [
+    &quot;구간 병합&quot;,
+    true,
+    4.0
+   ],
+   [
+    &quot;LRU 캐시&quot;,
+    true,
+    12.9
+   ],
+   [
+    &quot;버그 수정&quot;,
+    true,
+    2.1
+   ],
+   [
+    &quot;한글 자모&quot;,
+    true,
+    11.7
+   ]
+  ],
+  &quot;tool_call&quot;: true,
+  &quot;refused&quot;: false,
+  &quot;pron&quot;: &quot;2/5&quot;,
+  &quot;max_temp&quot;: 98,
+  &quot;max_ram&quot;: 22.6,
+  &quot;avg_w&quot;: 18.1
+ },
+ {
+  &quot;name&quot;: &quot;qwen36 all&quot;,
+  &quot;key&quot;: &quot;qwen36&quot;,
+  &quot;desc&quot;: &quot;Qwen3.6, 전 레이어 GPU&quot;,
+  &quot;args&quot;: &quot;-ngl all&quot;,
+  &quot;load_s&quot;: 2.0,
+  &quot;error&quot;: &quot;측정 중 오류: HTTP Error 500: Internal Server Error&quot;,
+  &quot;max_temp&quot;: 59,
+  &quot;max_ram&quot;: 21.2,
+  &quot;avg_w&quot;: 6.7
+ },
+ {
+  &quot;name&quot;: &quot;qwen36 auto+MTP&quot;,
+  &quot;key&quot;: &quot;qwen36&quot;,
+  &quot;desc&quot;: &quot;Qwen3.6 + MTP 추측디코딩 시도&quot;,
+  &quot;args&quot;: &quot;--spec-type draft-mtp --spec-draft-n-max 2&quot;,
+  &quot;error&quot;: &quot;서버 시작 실패: -UD-IQ4_XS.gguf&#x27;\n0.08.226.580 W llama_init_from_model: context type MTP requested but model doesn&#x27;t contain MTP layers\n0.08.226.580 E common_speculative_init_result: failed to create MTP context\n0.08.226.581 E srv    load_model: failed to create MTP context\n0.08.226.585 I srv    operator(): operator(): cleaning up before exit...\n0.08.226.741 E srv  server_run_i: exiting due to model loading error\n&quot;
+ },
+ {
+  &quot;name&quot;: &quot;gemma4 auto&quot;,
+  &quot;key&quot;: &quot;gemma4&quot;,
+  &quot;desc&quot;: &quot;Gemma 4 26B-A4B, GPU 레이어 자동&quot;,
+  &quot;args&quot;: &quot;&quot;,
+  &quot;load_s&quot;: 5.0,
+  &quot;gen_tps&quot;: 32.3,
+  &quot;draft_acc&quot;: [
+   null,
+   null
+  ],
+  &quot;pp_tps&quot;: 613.9,
+  &quot;pp_tokens&quot;: 6111,
+  &quot;code&quot;: [
+   [
+    &quot;원화 파싱&quot;,
+    true,
+    5.8
+   ],
+   [
+    &quot;구간 병합&quot;,
+    true,
+    6.3
+   ],
+   [
+    &quot;LRU 캐시&quot;,
+    true,
+    6.9
+   ],
+   [
+    &quot;버그 수정&quot;,
+    true,
+    3.5
+   ],
+   [
+    &quot;한글 자모&quot;,
+    true,
+    16.3
+   ]
+  ],
+  &quot;tool_call&quot;: true,
+  &quot;refused&quot;: false,
+  &quot;pron&quot;: &quot;2/5&quot;,
+  &quot;max_temp&quot;: 98,
+  &quot;max_ram&quot;: 22.5,
+  &quot;avg_w&quot;: 17.7
+ },
+ {
+  &quot;name&quot;: &quot;gemma4 all&quot;,
+  &quot;key&quot;: &quot;gemma4&quot;,
+  &quot;desc&quot;: &quot;Gemma 4, 전 레이어 GPU&quot;,
+  &quot;args&quot;: &quot;-ngl all&quot;,
+  &quot;load_s&quot;: 2.0,
+  &quot;gen_tps&quot;: 30.7,
+  &quot;draft_acc&quot;: [
+   null,
+   null
+  ],
+  &quot;pp_tps&quot;: 606.7,
+  &quot;pp_tokens&quot;: 6111,
+  &quot;code&quot;: [
+   [
+    &quot;원화 파싱&quot;,
+    true,
+    8.7
+   ],
+   [
+    &quot;구간 병합&quot;,
+    true,
+    6.3
+   ],
+   [
+    &quot;LRU 캐시&quot;,
+    true,
+    8.1
+   ],
+   [
+    &quot;버그 수정&quot;,
+    true,
+    3.9
+   ],
+   [
+    &quot;한글 자모&quot;,
+    true,
+    12.2
+   ]
+  ],
+  &quot;tool_call&quot;: true,
+  &quot;refused&quot;: false,
+  &quot;pron&quot;: &quot;2/5&quot;,
+  &quot;max_temp&quot;: 95,
+  &quot;max_ram&quot;: 22.5,
+  &quot;avg_w&quot;: 15.7
+ }
+]</pre></details>
+</html>

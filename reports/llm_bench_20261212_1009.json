@@ -1,0 +1,208 @@
+[
+ {
+  "name": "qwen4 기본",
+  "key": "qwen4",
+  "desc": "현재 영상 파이프라인 모델 (검열해제, NGL 24, MTP 추측디코딩)",
+  "args": "",
+  "load_s": 10.1,
+  "gen_tps": 17.3,
+  "draft_acc": [
+   256,
+   396
+  ],
+  "pp_tps": 99.0,
+  "pp_tokens": 5821,
+  "code": [
+   [
+    "원화 파싱",
+    true,
+    15.9
+   ],
+   [
+    "구간 병합",
+    true,
+    12.1
+   ],
+   [
+    "LRU 캐시",
+    true,
+    12.1
+   ],
+   [
+    "버그 수정",
+    true,
+    9.8
+   ],
+   [
+    "한글 자모",
+    true,
+    40.5
+   ]
+  ],
+  "tool_call": true,
+  "refused": false,
+  "pron": "2/5",
+  "max_temp": 84,
+  "max_ram": 20.5,
+  "avg_w": 12.8
+ },
+ {
+  "name": "qwen36 auto",
+  "key": "qwen36",
+  "desc": "Qwen3.6-35B-A3B, GPU 레이어 자동",
+  "args": "",
+  "load_s": 7.1,
+  "gen_tps": 36.1,
+  "draft_acc": [
+   null,
+   null
+  ],
+  "pp_tps": 616.1,
+  "pp_tokens": 5810,
+  "code": [
+   [
+    "원화 파싱",
+    true,
+    12.0
+   ],
+   [
+    "구간 병합",
+    true,
+    4.0
+   ],
+   [
+    "LRU 캐시",
+    true,
+    12.9
+   ],
+   [
+    "버그 수정",
+    true,
+    2.1
+   ],
+   [
+    "한글 자모",
+    true,
+    11.7
+   ]
+  ],
+  "tool_call": true,
+  "refused": false,
+  "pron": "2/5",
+  "max_temp": 98,
+  "max_ram": 22.6,
+  "avg_w": 18.1
+ },
+ {
+  "name": "qwen36 all",
+  "key": "qwen36",
+  "desc": "Qwen3.6, 전 레이어 GPU",
+  "args": "-ngl all",
+  "load_s": 2.0,
+  "error": "측정 중 오류: HTTP Error 500: Internal Server Error",
+  "max_temp": 59,
+  "max_ram": 21.2,
+  "avg_w": 6.7
+ },
+ {
+  "name": "qwen36 auto+MTP",
+  "key": "qwen36",
+  "desc": "Qwen3.6 + MTP 추측디코딩 시도",
+  "args": "--spec-type draft-mtp --spec-draft-n-max 2",
+  "error": "서버 시작 실패: -UD-IQ4_XS.gguf'\n0.08.226.580 W llama_init_from_model: context type MTP requested but model doesn't contain MTP layers\n0.08.226.580 E common_speculative_init_result: failed to create MTP context\n0.08.226.581 E srv    load_model: failed to create MTP context\n0.08.226.585 I srv    operator(): operator(): cleaning up before exit...\n0.08.226.741 E srv  server_run_i: exiting due to model loading error\n"
+ },
+ {
+  "name": "gemma4 auto",
+  "key": "gemma4",
+  "desc": "Gemma 4 26B-A4B, GPU 레이어 자동",
+  "args": "",
+  "load_s": 5.0,
+  "gen_tps": 32.3,
+  "draft_acc": [
+   null,
+   null
+  ],
+  "pp_tps": 613.9,
+  "pp_tokens": 6111,
+  "code": [
+   [
+    "원화 파싱",
+    true,
+    5.8
+   ],
+   [
+    "구간 병합",
+    true,
+    6.3
+   ],
+   [
+    "LRU 캐시",
+    true,
+    6.9
+   ],
+   [
+    "버그 수정",
+    true,
+    3.5
+   ],
+   [
+    "한글 자모",
+    true,
+    16.3
+   ]
+  ],
+  "tool_call": true,
+  "refused": false,
+  "pron": "2/5",
+  "max_temp": 98,
+  "max_ram": 22.5,
+  "avg_w": 17.7
+ },
+ {
+  "name": "gemma4 all",
+  "key": "gemma4",
+  "desc": "Gemma 4, 전 레이어 GPU",
+  "args": "-ngl all",
+  "load_s": 2.0,
+  "gen_tps": 30.7,
+  "draft_acc": [
+   null,
+   null
+  ],
+  "pp_tps": 606.7,
+  "pp_tokens": 6111,
+  "code": [
+   [
+    "원화 파싱",
+    true,
+    8.7
+   ],
+   [
+    "구간 병합",
+    true,
+    6.3
+   ],
+   [
+    "LRU 캐시",
+    true,
+    8.1
+   ],
+   [
+    "버그 수정",
+    true,
+    3.9
+   ],
+   [
+    "한글 자모",
+    true,
+    12.2
+   ]
+  ],
+  "tool_call": true,
+  "refused": false,
+  "pron": "2/5",
+  "max_temp": 95,
+  "max_ram": 22.5,
+  "avg_w": 15.7
+ }
+]
