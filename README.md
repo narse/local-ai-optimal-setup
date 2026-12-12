@@ -122,7 +122,7 @@ SwiftBar 플러그인(`configs/swiftbar/`)을 넣으면 메뉴 막대에 세 가
 ### 5) Orca에 로컬 AI 붙이기 — 3클릭
 
 1. 메뉴 막대 `AI off` 클릭 → **켜기 / 전환 → qwen36** (10초 뒤 `AI qwen36`)
-2. Orca 새 작업 → 에이전트 **OpenCode** → 모델 **`local/qwen36`** (고정하려면 OpenCode 기본 인자 `-m local/qwen36`)
+2. Orca 새 작업 → 에이전트 **OpenCode** 선택 → 끝. (OpenCode 기본 모델이 `local/qwen36`으로 설정돼 있어 모델을 고를 필요 없음. 다른 모델은 Orca의 OpenCode 기본 인자에 `-m local/gemma4` 등)
 3. 끝나면 `AI` 메뉴 → **끄기** (메모리 약 16GB 반환. 사진·영상 생성 시작 시 자동으로 꺼짐)
 
 Codex는 Orca 설정에서 기본 인자 `--profile local`, 환경변수 `LOCAL_LLM_KEY=local`. 자세한 내용은 [`docs/orca_local_llm_manual.html`](docs/orca_local_llm_manual.html)에 있습니다.

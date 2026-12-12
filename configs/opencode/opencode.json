@@ -9,12 +9,49 @@
         "apiKey": "local"
       },
       "models": {
-        "qwen36": { "name": "Qwen3.6-35B-A3B (코딩 추천1)", "tool_call": true, "limit": { "context": 65536, "output": 8192 } },
-        "qwen36-ab": { "name": "Qwen3.6-35B-A3B 검열해제", "tool_call": true, "limit": { "context": 65536, "output": 8192 } },
-        "gemma4": { "name": "Gemma 4 26B-A4B (코딩 추천2, 경량)", "tool_call": true, "limit": { "context": 65536, "output": 8192 } },
-        "gemma4-ab": { "name": "Gemma 4 26B-A4B 검열해제", "tool_call": true, "limit": { "context": 65536, "output": 8192 } },
-        "qwen4": { "name": "Qwen4-35B-A3B 검열해제 (기본)", "tool_call": true, "limit": { "context": 32768, "output": 8192 } }
+        "qwen36": {
+          "name": "Qwen3.6-35B-A3B (코딩 추천1)",
+          "tool_call": true,
+          "limit": {
+            "context": 65536,
+            "output": 8192
+          }
+        },
+        "qwen36-ab": {
+          "name": "Qwen3.6-35B-A3B 검열해제",
+          "tool_call": true,
+          "limit": {
+            "context": 65536,
+            "output": 8192
+          }
+        },
+        "gemma4": {
+          "name": "Gemma 4 26B-A4B (코딩 추천2, 경량)",
+          "tool_call": true,
+          "limit": {
+            "context": 65536,
+            "output": 8192
+          }
+        },
+        "gemma4-ab": {
+          "name": "Gemma 4 26B-A4B 검열해제",
+          "tool_call": true,
+          "limit": {
+            "context": 65536,
+            "output": 8192
+          }
+        },
+        "qwen4": {
+          "name": "Qwen4-35B-A3B 검열해제 (기본)",
+          "tool_call": true,
+          "limit": {
+            "context": 32768,
+            "output": 8192
+          }
+        }
       }
     }
-  }
+  },
+  "model": "local/qwen36",
+  "small_model": "local/qwen36"
 }

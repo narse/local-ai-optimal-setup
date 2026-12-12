@@ -102,7 +102,7 @@ code{background:var(--code);padding:1px 6px;border-radius:5px;font:13px ui-monos
 <ol class="steps">
   <li><b>메뉴 막대에서 켜기</b> — 메뉴 막대의 <code>AI off</code>를 클릭 → <b>켜기 / 전환 → qwen36</b>. 10초쯤 뒤 <code>AI qwen36</code>으로 바뀌면 준비 완료입니다. (터미널: <code>./scripts/llm.sh qwen36</code>)</li>
   <li><b>Orca에서 OpenCode 고르기</b> — 새 작업에서 에이전트를 <b>OpenCode</b>로 선택합니다.</li>
-  <li><b>모델 <code>local/qwen36</code> 선택</b> — Orca가 OpenCode 모델 목록을 읽어 오므로 <code>local/…</code> 모델이 보입니다. 매번 고르기 싫으면 Orca 설정의 OpenCode 기본 인자에 <code>-m local/qwen36</code>을 넣어 둡니다.</li>
+  <li><b>모델은 자동</b> — OpenCode 기본 모델이 <code>local/qwen36</code>으로 설정돼 있어 따로 고를 필요가 없습니다. 다른 모델을 쓰려면 모델 목록에서 <code>local/gemma4</code> 등을 고르세요.</li>
   <li><b>일 시키기</b> — 작업 중에는 메뉴 막대가 <span style="color:#30d158;font-weight:700">AI qwen36 94%</span>처럼 초록으로 바뀌어 GPU 사용률을 보여 줍니다.</li>
   <li><b>끝나면 끄기</b> — <code>AI</code> 메뉴 → <b>끄기</b>. 메모리 약 16GB가 돌아옵니다. 사진·영상 생성을 시작하면 자동으로 꺼집니다.</li>
 </ol>
