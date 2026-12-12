@@ -14,8 +14,8 @@ pkill -f "llama.cpp/build/bin/llama-server" 2>/dev/null && sleep 2
 mkdir -p outputs
 LOG=outputs/.llm_server.log
 if [ "$KEY" = auto ]; then
-  START=${START:-qwen36} THINK=${THINK:-off} nohup ./scripts/router.sh > $LOG 2>&1 &
-  SPID=$!; echo -n "자동 전환 모드(${START:-qwen36}) 로딩 중"
+  START=${START:-qwen36-ab} THINK=${THINK:-off} nohup ./scripts/router.sh > $LOG 2>&1 &
+  SPID=$!; echo -n "자동 전환 모드(${START:-qwen36-ab}) 로딩 중"
   for i in {1..240}; do
     curl -s -m 1 http://127.0.0.1:8080/models 2>/dev/null | grep -q '"value":"loaded"' && { echo " → 준비 완료: http://127.0.0.1:8080/v1 (OpenCode /models 로 전환)"; exit 0; }
     kill -0 $SPID 2>/dev/null || { echo; tail -5 $LOG; exit 1; }

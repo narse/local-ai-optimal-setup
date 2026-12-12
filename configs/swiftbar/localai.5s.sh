@@ -65,7 +65,7 @@ else
 fi
 echo "---"
 echo "켜기 / 전환"
-echo "--⇄ 자동 전환 모드 (OpenCode /models로 선택) — 추천 | bash=$LLM param1=auto terminal=false refresh=true"
+echo "--⇄ 자동 전환 모드 (기본 qwen36-ab, /models로 선택) — 추천 | bash=$LLM param1=auto terminal=false refresh=true"
 echo "-----"
 echo "--qwen36 — 코딩 추천 (39 tok/s) | bash=$LLM param1=qwen36 terminal=false refresh=true"
 echo "--gemma4 — 가벼움 (32 tok/s) | bash=$LLM param1=gemma4 terminal=false refresh=true"

@@ -10,7 +10,7 @@
       },
       "models": {
         "qwen36": {
-          "name": "Qwen3.6-35B-A3B (코딩 추천1)",
+          "name": "Qwen3.6-35B-A3B (빠름·코딩 추천)",
           "tool_call": true,
           "limit": {
             "context": 65536,
@@ -18,7 +18,7 @@
           }
         },
         "qwen36-ab": {
-          "name": "Qwen3.6-35B-A3B 검열해제",
+          "name": "Qwen3.6-35B-A3B 검열해제 (기본)",
           "tool_call": true,
           "limit": {
             "context": 65536,
@@ -58,6 +58,6 @@
       }
     }
   },
-  "model": "local/qwen36",
-  "small_model": "local/qwen36"
+  "model": "local/qwen36-ab",
+  "small_model": "local/qwen36-ab"
 }

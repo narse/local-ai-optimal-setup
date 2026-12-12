@@ -5,7 +5,7 @@
 #   START=qwen36  처음 올려 둘 모델     THINK=on  생각 모드
 cd "$(dirname "$0")/.."
 source scripts/llm_models.sh
-ROOT=$PWD; INI=outputs/.llm_router.ini; START=${START:-qwen36}
+ROOT=$PWD; INI=outputs/.llm_router.ini; START=${START:-qwen36-ab}
 mkdir -p outputs
 {
   echo "version = 1"
@@ -28,7 +28,9 @@ mkdir -p outputs
     echo "[qwen4]"; echo "model = $Q4"; echo "c = 32768"; echo "n-gpu-layers = 24"
     echo "load-mode = mmap"; echo "lazy-mode = on"; echo "override-tensor = per_layer_token_embd=CPU"
     echo "spec-type = draft-mtp"; echo "spec-draft-n-max = 2"
-    echo "temp = 0.7"; echo "top-p = 0.8"; echo "top-k = 20"; echo "min-p = 0.0"; echo "presence-penalty = 1.5"
+    # qwen4는 OpenCode가 추론 강도(low/high/xhigh)를 보내므로 생각 모드를 켜 둠 (끄면 템플릿 충돌 오류)
+    echo "reasoning = on"; echo "reasoning-effort = high"
+    echo "temp = 1.0"; echo "top-p = 0.95"; echo "top-k = 20"; echo "min-p = 0.0"
     [ qwen4 = $START ] && echo "load-on-startup = true"
   fi
 } > $INI
