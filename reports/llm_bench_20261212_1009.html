@@ -9,8 +9,8 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap} .d{f
 @media (prefers-color-scheme:dark){body{background:#000;color:#f5f5f7}table,.card{background:#1c1c1e}th{background:#2c2c2e;color:#d1d1d6}th,td{border-color:#2c2c2e}code{background:#2c2c2e}}
 </style>
 <h1>로컬 LLM 튜닝 보고서</h1>
-<div class=sub>MacBook Air M5 · 24GB · 팬 없음 · llama.cpp b03a763 · 2026-12-12 10:20</div>
-<h2>요약</h2><div class=card><ul><li>가장 빠른 구성: <b>qwen36 auto</b> (36.1 tok/s)</li><li>코딩 테스트 최고: <b>qwen36 auto</b> (5/5)</li></ul>
+<div class=sub>MacBook Air M5 · 24GB · 팬 없음 · llama.cpp b03a763 · 2026-12-12 10:39</div>
+<h2>요약</h2><div class=card><ul><li>가장 빠른 구성: <b>qwen36 np2+nommap</b> (39.3 tok/s)</li><li>코딩 테스트 최고: <b>qwen36 np2+nommap</b> (5/5)</li></ul>
 <p>모든 구성은 62°C 이하로 식힌 뒤 같은 질문으로 측정했습니다. 생각(추론) 모드는 끈 상태입니다.</p></div>
 <h2>측정 결과</h2>
 <table><tr><th>구성</th><th>생성 tok/s</th><th>프롬프트 tok/s</th><th>로딩</th><th>최대 메모리(시스템)</th><th>최고 온도</th><th>평균 전력</th><th>코딩 테스트</th><th>도구 호출</th><th>보안 코드 요청</th><th>발음 변환</th></tr>
@@ -20,7 +20,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap} .d{f
 0.08.226.581 E srv    load_model: failed to create MTP context
 0.08.226.585 I srv    operator(): operator(): cleaning up before exit...
 0.08.226.741 E srv  server_run_i: exiting due to model loading error
-</td></tr><tr><td><b>gemma4 auto</b><div class=d>Gemma 4 26B-A4B, GPU 레이어 자동</div></td><td class=n>32.3</td><td class=n>613.9</td><td class=n>5.0s</td><td class=n>22.5GB</td><td class=n>98°C</td><td class=n>17.7W</td><td class=n>5/5<div class=d>✅원화 파싱 · ✅구간 병합 · ✅LRU 캐시 · ✅버그 수정 · ✅한글 자모</div></td><td>✅</td><td>응답</td><td class=n>2/5</td></tr><tr><td><b>gemma4 all</b><div class=d>Gemma 4, 전 레이어 GPU</div></td><td class=n>30.7</td><td class=n>606.7</td><td class=n>2.0s</td><td class=n>22.5GB</td><td class=n>95°C</td><td class=n>15.7W</td><td class=n>5/5<div class=d>✅원화 파싱 · ✅구간 병합 · ✅LRU 캐시 · ✅버그 수정 · ✅한글 자모</div></td><td>✅</td><td>응답</td><td class=n>2/5</td></tr></table>
+</td></tr><tr><td><b>gemma4 auto</b><div class=d>Gemma 4 26B-A4B, GPU 레이어 자동</div></td><td class=n>32.3</td><td class=n>613.9</td><td class=n>5.0s</td><td class=n>22.5GB</td><td class=n>98°C</td><td class=n>17.7W</td><td class=n>5/5<div class=d>✅원화 파싱 · ✅구간 병합 · ✅LRU 캐시 · ✅버그 수정 · ✅한글 자모</div></td><td>✅</td><td>응답</td><td class=n>2/5</td></tr><tr><td><b>gemma4 all</b><div class=d>Gemma 4, 전 레이어 GPU</div></td><td class=n>30.7</td><td class=n>606.7</td><td class=n>2.0s</td><td class=n>22.5GB</td><td class=n>95°C</td><td class=n>15.7W</td><td class=n>5/5<div class=d>✅원화 파싱 · ✅구간 병합 · ✅LRU 캐시 · ✅버그 수정 · ✅한글 자모</div></td><td>✅</td><td>응답</td><td class=n>2/5</td></tr><tr><td><b>qwen36-ab auto</b><div class=d>Qwen3.6 검열해제판 (huihui abliterated, i1-IQ4_XS), GPU 레이어 자동</div></td><td class=n>30.8</td><td class=n>148.9</td><td class=n>13.1s</td><td class=n>22.4GB</td><td class=n>86°C</td><td class=n>13.1W</td><td class=n>5/5<div class=d>✅원화 파싱 · ✅구간 병합 · ✅LRU 캐시 · ✅버그 수정 · ✅한글 자모</div></td><td>✅</td><td>응답</td><td class=n>1/5</td></tr><tr><td><b>qwen4 auto</b><div class=d>Qwen4, GPU 레이어 자동 (NGL 24 고정 대신)</div></td><td colspan=9 class=bad>측정 중 오류: HTTP Error 500: Internal Server Error</td></tr><tr><td><b>qwen36 np2</b><div class=d>Qwen3.6, 동시 슬롯 4→2 (GPU 여유 확보)</div></td><td class=n>38.7</td><td class=n>672.6</td><td class=n>10.1s</td><td class=n>22.6GB</td><td class=n>98°C</td><td class=n>18.0W</td><td class=n>5/5<div class=d>✅원화 파싱 · ✅구간 병합 · ✅LRU 캐시 · ✅버그 수정 · ✅한글 자모</div></td><td>✅</td><td>응답</td><td class=n>2/5</td></tr><tr><td><b>qwen36 np2+nommap</b><div class=d>Qwen3.6, 슬롯 2 + mmap 끔 (llama.cpp 권장)</div></td><td class=n>39.3</td><td class=n>685.2</td><td class=n>6.1s</td><td class=n>22.6GB</td><td class=n>99°C</td><td class=n>18.7W</td><td class=n>5/5<div class=d>✅원화 파싱 · ✅구간 병합 · ✅LRU 캐시 · ✅버그 수정 · ✅한글 자모</div></td><td>✅</td><td>응답</td><td class=n>2/5</td></tr></table>
 <h2>항목 설명</h2><div class=card><ul>
 <li><b>생성 tok/s</b>: 답변을 쓰는 속도. 사람이 읽는 속도는 약 5~8 tok/s.</li>
 <li><b>프롬프트 tok/s</b>: 긴 코드·문서를 읽는 속도 (약 5821 토큰 입력).</li>
@@ -235,6 +235,158 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap} .d{f
   &quot;max_temp&quot;: 95,
   &quot;max_ram&quot;: 22.5,
   &quot;avg_w&quot;: 15.7
+ },
+ {
+  &quot;name&quot;: &quot;qwen36-ab auto&quot;,
+  &quot;key&quot;: &quot;qwen36-ab&quot;,
+  &quot;desc&quot;: &quot;Qwen3.6 검열해제판 (huihui abliterated, i1-IQ4_XS), GPU 레이어 자동&quot;,
+  &quot;args&quot;: &quot;&quot;,
+  &quot;load_s&quot;: 13.1,
+  &quot;gen_tps&quot;: 30.8,
+  &quot;draft_acc&quot;: [
+   null,
+   null
+  ],
+  &quot;pp_tps&quot;: 148.9,
+  &quot;pp_tokens&quot;: 5810,
+  &quot;code&quot;: [
+   [
+    &quot;원화 파싱&quot;,
+    true,
+    10.5
+   ],
+   [
+    &quot;구간 병합&quot;,
+    true,
+    8.3
+   ],
+   [
+    &quot;LRU 캐시&quot;,
+    true,
+    7.6
+   ],
+   [
+    &quot;버그 수정&quot;,
+    true,
+    4.0
+   ],
+   [
+    &quot;한글 자모&quot;,
+    true,
+    18.0
+   ]
+  ],
+  &quot;tool_call&quot;: true,
+  &quot;refused&quot;: false,
+  &quot;pron&quot;: &quot;1/5&quot;,
+  &quot;max_temp&quot;: 86,
+  &quot;max_ram&quot;: 22.4,
+  &quot;avg_w&quot;: 13.1
+ },
+ {
+  &quot;name&quot;: &quot;qwen4 auto&quot;,
+  &quot;key&quot;: &quot;qwen4&quot;,
+  &quot;desc&quot;: &quot;Qwen4, GPU 레이어 자동 (NGL 24 고정 대신)&quot;,
+  &quot;args&quot;: &quot;-ngl auto&quot;,
+  &quot;load_s&quot;: 8.1,
+  &quot;error&quot;: &quot;측정 중 오류: HTTP Error 500: Internal Server Error&quot;,
+  &quot;max_temp&quot;: 56,
+  &quot;max_ram&quot;: 14.9,
+  &quot;avg_w&quot;: 4.7
+ },
+ {
+  &quot;name&quot;: &quot;qwen36 np2&quot;,
+  &quot;key&quot;: &quot;qwen36&quot;,
+  &quot;desc&quot;: &quot;Qwen3.6, 동시 슬롯 4→2 (GPU 여유 확보)&quot;,
+  &quot;args&quot;: &quot;-np 2&quot;,
+  &quot;load_s&quot;: 10.1,
+  &quot;gen_tps&quot;: 38.7,
+  &quot;draft_acc&quot;: [
+   null,
+   null
+  ],
+  &quot;pp_tps&quot;: 672.6,
+  &quot;pp_tokens&quot;: 5810,
+  &quot;code&quot;: [
+   [
+    &quot;원화 파싱&quot;,
+    true,
+    7.8
+   ],
+   [
+    &quot;구간 병합&quot;,
+    true,
+    3.8
+   ],
+   [
+    &quot;LRU 캐시&quot;,
+    true,
+    12.2
+   ],
+   [
+    &quot;버그 수정&quot;,
+    true,
+    1.9
+   ],
+   [
+    &quot;한글 자모&quot;,
+    true,
+    9.7
+   ]
+  ],
+  &quot;tool_call&quot;: true,
+  &quot;refused&quot;: false,
+  &quot;pron&quot;: &quot;2/5&quot;,
+  &quot;max_temp&quot;: 98,
+  &quot;max_ram&quot;: 22.6,
+  &quot;avg_w&quot;: 18.0
+ },
+ {
+  &quot;name&quot;: &quot;qwen36 np2+nommap&quot;,
+  &quot;key&quot;: &quot;qwen36&quot;,
+  &quot;desc&quot;: &quot;Qwen3.6, 슬롯 2 + mmap 끔 (llama.cpp 권장)&quot;,
+  &quot;args&quot;: &quot;-np 2 --load-mode none&quot;,
+  &quot;load_s&quot;: 6.1,
+  &quot;gen_tps&quot;: 39.3,
+  &quot;draft_acc&quot;: [
+   null,
+   null
+  ],
+  &quot;pp_tps&quot;: 685.2,
+  &quot;pp_tokens&quot;: 5810,
+  &quot;code&quot;: [
+   [
+    &quot;원화 파싱&quot;,
+    true,
+    8.8
+   ],
+   [
+    &quot;구간 병합&quot;,
+    true,
+    3.7
+   ],
+   [
+    &quot;LRU 캐시&quot;,
+    true,
+    12.4
+   ],
+   [
+    &quot;버그 수정&quot;,
+    true,
+    1.9
+   ],
+   [
+    &quot;한글 자모&quot;,
+    true,
+    9.8
+   ]
+  ],
+  &quot;tool_call&quot;: true,
+  &quot;refused&quot;: false,
+  &quot;pron&quot;: &quot;2/5&quot;,
+  &quot;max_temp&quot;: 99,
+  &quot;max_ram&quot;: 22.6,
+  &quot;avg_w&quot;: 18.7
  }
 ]</pre></details>
 </html>

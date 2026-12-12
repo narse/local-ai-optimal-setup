@@ -204,5 +204,157 @@
   "max_temp": 95,
   "max_ram": 22.5,
   "avg_w": 15.7
+ },
+ {
+  "name": "qwen36-ab auto",
+  "key": "qwen36-ab",
+  "desc": "Qwen3.6 검열해제판 (huihui abliterated, i1-IQ4_XS), GPU 레이어 자동",
+  "args": "",
+  "load_s": 13.1,
+  "gen_tps": 30.8,
+  "draft_acc": [
+   null,
+   null
+  ],
+  "pp_tps": 148.9,
+  "pp_tokens": 5810,
+  "code": [
+   [
+    "원화 파싱",
+    true,
+    10.5
+   ],
+   [
+    "구간 병합",
+    true,
+    8.3
+   ],
+   [
+    "LRU 캐시",
+    true,
+    7.6
+   ],
+   [
+    "버그 수정",
+    true,
+    4.0
+   ],
+   [
+    "한글 자모",
+    true,
+    18.0
+   ]
+  ],
+  "tool_call": true,
+  "refused": false,
+  "pron": "1/5",
+  "max_temp": 86,
+  "max_ram": 22.4,
+  "avg_w": 13.1
+ },
+ {
+  "name": "qwen4 auto",
+  "key": "qwen4",
+  "desc": "Qwen4, GPU 레이어 자동 (NGL 24 고정 대신)",
+  "args": "-ngl auto",
+  "load_s": 8.1,
+  "error": "측정 중 오류: HTTP Error 500: Internal Server Error",
+  "max_temp": 56,
+  "max_ram": 14.9,
+  "avg_w": 4.7
+ },
+ {
+  "name": "qwen36 np2",
+  "key": "qwen36",
+  "desc": "Qwen3.6, 동시 슬롯 4→2 (GPU 여유 확보)",
+  "args": "-np 2",
+  "load_s": 10.1,
+  "gen_tps": 38.7,
+  "draft_acc": [
+   null,
+   null
+  ],
+  "pp_tps": 672.6,
+  "pp_tokens": 5810,
+  "code": [
+   [
+    "원화 파싱",
+    true,
+    7.8
+   ],
+   [
+    "구간 병합",
+    true,
+    3.8
+   ],
+   [
+    "LRU 캐시",
+    true,
+    12.2
+   ],
+   [
+    "버그 수정",
+    true,
+    1.9
+   ],
+   [
+    "한글 자모",
+    true,
+    9.7
+   ]
+  ],
+  "tool_call": true,
+  "refused": false,
+  "pron": "2/5",
+  "max_temp": 98,
+  "max_ram": 22.6,
+  "avg_w": 18.0
+ },
+ {
+  "name": "qwen36 np2+nommap",
+  "key": "qwen36",
+  "desc": "Qwen3.6, 슬롯 2 + mmap 끔 (llama.cpp 권장)",
+  "args": "-np 2 --load-mode none",
+  "load_s": 6.1,
+  "gen_tps": 39.3,
+  "draft_acc": [
+   null,
+   null
+  ],
+  "pp_tps": 685.2,
+  "pp_tokens": 5810,
+  "code": [
+   [
+    "원화 파싱",
+    true,
+    8.8
+   ],
+   [
+    "구간 병합",
+    true,
+    3.7
+   ],
+   [
+    "LRU 캐시",
+    true,
+    12.4
+   ],
+   [
+    "버그 수정",
+    true,
+    1.9
+   ],
+   [
+    "한글 자모",
+    true,
+    9.8
+   ]
+  ],
+  "tool_call": true,
+  "refused": false,
+  "pron": "2/5",
+  "max_temp": 99,
+  "max_ram": 22.6,
+  "avg_w": 18.7
  }
 ]
