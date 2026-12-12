@@ -26,8 +26,8 @@ if [ "$LLM" != qwen4 ]; then
     -m "$LLM_PATH" --alias "$LLM"
     --host 127.0.0.1 --port $PORT
     -c $CTX -ngl ${NGL:-auto} -b 512 -ub 256 -ctk q8_0 -ctv q8_0 -fa on --jinja
-    # 벤치(2026-12-12): 슬롯 2 + mmap 끔이 가장 빠름 (qwen36 36.1→39.3 tok/s, 프롬프트 616→685 tok/s)
-    -np ${NP:-2} --kv-unified --load-mode none
+    # 요청은 한 번에 하나씩 처리 (NP=2 로 동시 2개 가능). mmap 끔이 더 빠름
+    -np ${NP:-1} --kv-unified --load-mode none
   )
   case "$LLM" in
     gemma4*) ARGS+=(--temp 1.0 --top-p 0.95 --top-k 64 --min-p 0.0) ;;

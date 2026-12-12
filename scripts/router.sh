@@ -12,7 +12,7 @@ mkdir -p outputs
   echo "[*]"
   echo "c = 65536"; echo "n-gpu-layers = auto"; echo "batch-size = 512"; echo "ubatch-size = 256"
   echo "cache-type-k = q8_0"; echo "cache-type-v = q8_0"; echo "flash-attn = on"; echo "jinja = true"
-  echo "parallel = 2"; echo "kv-unified = true"; echo "load-mode = none"
+  echo "parallel = ${NP:-1}"; echo "kv-unified = true"; echo "load-mode = none"
   [ "${THINK:-off}" = off ] && echo "reasoning = off"
   for K in qwen36 qwen36-ab gemma4 gemma4-ab; do
     llm_info $K; [ -f "$LLM_PATH" ] || continue

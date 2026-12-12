@@ -133,6 +133,7 @@ SwiftBar 플러그인(`configs/swiftbar/`)을 넣으면 메뉴 막대에 세 가
 - 처음 바꿀 때 5~15초 로딩이 있습니다. 메뉴 막대는 `AI ⇄qwen36`처럼 지금 올라간 모델을 보여 줍니다.
 - 속도: qwen36 약 35 tok/s (고정 모드 39 tok/s와 비슷).
 - 설정은 `scripts/router.sh`가 만듭니다(llama.cpp 라우터 모드, `--models-max 1`).
+- **요청은 한 번에 하나씩** 처리합니다(기본 슬롯 1). 창 두 개에서 동시에 시키면 앞 요청이 끝난 뒤 다음 요청이 처리됩니다. 동시 처리가 필요하면 `NP=2 ./scripts/llm.sh auto`.
 
 Codex는 Orca 설정에서 기본 인자 `--profile local`, 환경변수 `LOCAL_LLM_KEY=local`. 자세한 내용은 [`docs/orca_local_llm_manual.html`](docs/orca_local_llm_manual.html)에 있습니다.
 
@@ -140,7 +141,7 @@ Codex는 Orca 설정에서 기본 인자 `--profile local`, 환경변수 `LOCAL_
 
 | 구성 | 생성 tok/s | 프롬프트 tok/s | 로딩 | 코딩 5문제 | 도구 호출 | 최고 온도 |
 |---|---:|---:|---:|:-:|:-:|---:|
-| **qwen36 + 슬롯 2 + mmap 끔 (기본값)** | **39.3** | **685** | 6초 | 5/5 | ✅ | 99°C |
+| **qwen36 + 슬롯 2 + mmap 끔** | **39.3** | **685** | 6초 | 5/5 | ✅ | 99°C |
 | qwen36 슬롯 2 | 38.7 | 673 | 10초 | 5/5 | ✅ | 98°C |
 | qwen36 기본 (슬롯 4, GPU 자동) | 36.1 | 616 | 7초 | 5/5 | ✅ | 98°C |
 | gemma4 (Gemma 4 26B-A4B, GPU 자동) | 32.3 | 614 | 5초 | 5/5 | ✅ | 98°C |
